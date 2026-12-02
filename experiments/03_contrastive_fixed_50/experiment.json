@@ -1,0 +1,39 @@
+{
+  "id": "03_contrastive_fixed_50",
+  "title": "Contrastive filter: fixed 50%",
+  "status": "complete",
+  "baseline_run_id": "10200950ca96b1ec4d6b",
+  "modal_experiment_id": "675f04105028e4f887d7",
+  "classifier": {
+    "family": "contrastive",
+    "bundle_id": "2566c30fdb7aad807baa",
+    "checkpoint_directory": "model/sentence_filter_contrastive_l6",
+    "selected_epoch": 1,
+    "max_pair_tokens": 512,
+    "truncation": "only_second"
+  },
+  "policy": {
+    "keep_percent": 50
+  },
+  "evaluation": {
+    "dataset": "BrowseComp-Plus",
+    "searches": 127600,
+    "agents": 6,
+    "questions_per_agent": 830,
+    "question_agent_rows": 4980,
+    "metrics": [
+      "evidence_recall_5",
+      "evidence_ndcg_10",
+      "gold_recall_5",
+      "trajectory_union_recall_5"
+    ],
+    "csv_metric_units": "fraction",
+    "comparison_delta_units": "percentage_points",
+    "kind": "offline retrieval on recorded trajectories"
+  },
+  "source": {
+    "worker": "source/modal_filtering_contrastive.py",
+    "controller": "source/IR_Final_Contrastive_Filtering_evaluation.ipynb",
+    "worker_sha256": "b73d084bcf7f40c9d872be293376db60c2666ac278c2013c1e08ff811a558952"
+  }
+}

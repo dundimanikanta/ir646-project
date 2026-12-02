@@ -1,0 +1,39 @@
+{
+  "id": "01_bce_fixed_50",
+  "title": "BCE filter: fixed 50%",
+  "status": "complete",
+  "baseline_run_id": "10200950ca96b1ec4d6b",
+  "modal_experiment_id": "c74bc3f14a99cbc59ad9",
+  "classifier": {
+    "family": "bce",
+    "bundle_id": "2b06d626fbb29f14d6b9",
+    "checkpoint_directory": "model/sentence_filter_l6",
+    "selected_epoch": 3,
+    "max_pair_tokens": 256,
+    "truncation": "longest_first"
+  },
+  "policy": {
+    "keep_percent": 50
+  },
+  "evaluation": {
+    "dataset": "BrowseComp-Plus",
+    "searches": 127600,
+    "agents": 6,
+    "questions_per_agent": 830,
+    "question_agent_rows": 4980,
+    "metrics": [
+      "evidence_recall_5",
+      "evidence_ndcg_10",
+      "gold_recall_5",
+      "trajectory_union_recall_5"
+    ],
+    "csv_metric_units": "fraction",
+    "comparison_delta_units": "percentage_points",
+    "kind": "offline retrieval on recorded trajectories"
+  },
+  "source": {
+    "worker": "source/modal_filtering.py",
+    "controller": "source/IR_Final_Filtering_evaluation.ipynb",
+    "worker_sha256": "603bc839b05af2f791f2398ef5c98d0f8c1feccfcfb489fbd0894be3a2a25be7"
+  }
+}

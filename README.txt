@@ -347,6 +347,21 @@ not for retriever training or model selection.
   model/final_adapter/
       Final trained LoRA weights and PEFT configuration; base weights separate.
 
+FILTERING EXPERIMENTS
+
+The repository front page is README.md. The experiments/ directory contains
+four completed filtering variants with readable names, configurations, exact
+source snapshots, results, and comparisons against the original Baseline 4.
+See experiments/README.md for the experiment index and interpretation.
+
+The original BCE filter uses code/modal_filtering.py. The contrastive filter
+uses code/modal_filtering_contrastive.py with the separate 512-token encoding.
+Controller and training notebooks are in notebooks/. Classifier checkpoint
+locations are documented in model/sentence_filter_l6/README.txt and
+model/sentence_filter_contrastive_l6/README.txt. Local runtime/cache reports
+remain under results/filtering/ and are excluded from Git. Completed published
+bundles are maintained separately under experiments/.
+
 Keep the original source modules together. Their hashes are checked against
 prepared run manifests, so source edits require preparation of a compatible
 experiment. This repository omits training logs, historical recovery files,

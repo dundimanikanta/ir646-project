@@ -1,0 +1,74 @@
+[
+  {
+    "agent": "tongyi-dr",
+    "searches": 20385,
+    "sentence_units": 222098,
+    "retained_units": 132180,
+    "steps_all_retained": 3001,
+    "steps_partially_retained": 16034,
+    "steps_none_retained": 1350,
+    "steps_with_no_sentence_units": 0,
+    "retained_unit_fraction": 0.5951426847607812,
+    "none_retained_fraction_among_nonempty": 0.06622516556291391
+  },
+  {
+    "agent": "gpt-oss-120b-high",
+    "searches": 26354,
+    "sentence_units": 1105603,
+    "retained_units": 688347,
+    "steps_all_retained": 299,
+    "steps_partially_retained": 26048,
+    "steps_none_retained": 5,
+    "steps_with_no_sentence_units": 2,
+    "retained_unit_fraction": 0.6225987085780339,
+    "none_retained_fraction_among_nonempty": 0.00018973891924711596
+  },
+  {
+    "agent": "qwen35-35b-a3b",
+    "searches": 17891,
+    "sentence_units": 186216,
+    "retained_units": 116855,
+    "steps_all_retained": 1747,
+    "steps_partially_retained": 15477,
+    "steps_none_retained": 667,
+    "steps_with_no_sentence_units": 0,
+    "retained_unit_fraction": 0.6275239506809297,
+    "none_retained_fraction_among_nonempty": 0.037281314627466325
+  },
+  {
+    "agent": "ds4pro",
+    "searches": 23848,
+    "sentence_units": 0,
+    "retained_units": 0,
+    "steps_all_retained": 0,
+    "steps_partially_retained": 0,
+    "steps_none_retained": 0,
+    "steps_with_no_sentence_units": 23848,
+    "retained_unit_fraction": null,
+    "none_retained_fraction_among_nonempty": null
+  },
+  {
+    "agent": "kimi26",
+    "searches": 22630,
+    "sentence_units": 1073491,
+    "retained_units": 659504,
+    "steps_all_retained": 1208,
+    "steps_partially_retained": 21244,
+    "steps_none_retained": 178,
+    "steps_with_no_sentence_units": 0,
+    "retained_unit_fraction": 0.6143544752587585,
+    "none_retained_fraction_among_nonempty": 0.007865665046398585
+  },
+  {
+    "agent": "glm51",
+    "searches": 16492,
+    "sentence_units": 1108626,
+    "retained_units": 665013,
+    "steps_all_retained": 615,
+    "steps_partially_retained": 15744,
+    "steps_none_retained": 133,
+    "steps_with_no_sentence_units": 0,
+    "retained_unit_fraction": 0.5998533319622668,
+    "none_retained_fraction_among_nonempty": 0.008064516129032258
+  }
+]

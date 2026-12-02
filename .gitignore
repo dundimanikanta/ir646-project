@@ -9,3 +9,10 @@ code/modal_results/
 !.env.example
 .modal.toml
 *.zip
+/data/*
+!/data/README.txt
+/model/sentence_filter_l6/*
+!/model/sentence_filter_l6/README.txt
+/model/sentence_filter_contrastive_l6/*
+!/model/sentence_filter_contrastive_l6/README.txt
+/results/filtering/

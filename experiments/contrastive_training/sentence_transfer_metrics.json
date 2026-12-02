@@ -1,0 +1,15 @@
+{
+  "label_source": "Existing MiniLM-L12 teacher; agreement only, not human relevance",
+  "pretrained": {
+    "sentence_examples": 2848,
+    "queries_with_defined_spearman": 397,
+    "teacher_spearman_per_query_mean": 0.4529976834680403,
+    "teacher_spearman_no_shared_mean": 0.4366443285131095
+  },
+  "trained": {
+    "sentence_examples": 2848,
+    "queries_with_defined_spearman": 397,
+    "teacher_spearman_per_query_mean": 0.4525817259542394,
+    "teacher_spearman_no_shared_mean": 0.43846035236070685
+  }
+}

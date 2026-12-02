@@ -1,0 +1,18 @@
+{
+  "train": {
+    "examples_requested": 4753,
+    "positive_docs_truncated": 3997,
+    "negative_docs_truncated": 20994,
+    "negative_duplicate_slots_after_truncation": 143,
+    "excluded_positive_negative_collisions": [],
+    "examples_used": 4753
+  },
+  "dev": {
+    "examples_requested": 485,
+    "positive_docs_truncated": 397,
+    "negative_docs_truncated": 2092,
+    "negative_duplicate_slots_after_truncation": 15,
+    "excluded_positive_negative_collisions": [],
+    "examples_used": 485
+  }
+}

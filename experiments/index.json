@@ -1,0 +1,45 @@
+{
+  "baseline": "../results/",
+  "experiments": [
+    {
+      "id": "01_bce_fixed_50",
+      "title": "BCE filter: fixed 50%",
+      "family": "bce",
+      "policy": {
+        "keep_percent": 50
+      },
+      "directory": "01_bce_fixed_50",
+      "status": "complete"
+    },
+    {
+      "id": "02_bce_cutoff_0p05",
+      "title": "BCE filter: cutoff 0.05",
+      "family": "bce",
+      "policy": {
+        "score_threshold": 0.05
+      },
+      "directory": "02_bce_cutoff_0p05",
+      "status": "complete"
+    },
+    {
+      "id": "03_contrastive_fixed_50",
+      "title": "Contrastive filter: fixed 50%",
+      "family": "contrastive",
+      "policy": {
+        "keep_percent": 50
+      },
+      "directory": "03_contrastive_fixed_50",
+      "status": "complete"
+    },
+    {
+      "id": "04_contrastive_cutoff_0p05",
+      "title": "Contrastive filter: cutoff 0.05",
+      "family": "contrastive",
+      "policy": {
+        "score_threshold": 0.05
+      },
+      "directory": "04_contrastive_cutoff_0p05",
+      "status": "complete"
+    }
+  ]
+}

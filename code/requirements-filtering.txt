@@ -1,0 +1,2 @@
+-r requirements-modal.txt
+pysbd==0.3.4
