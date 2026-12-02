@@ -1,5 +1,8 @@
 # Completed filtering experiments
 
+Follow the [instructor rerun guide](../docs/INSTRUCTOR_RERUN.md) for exact entry points,
+checkpoint inputs, preparation, commands, completion checks, and result downloads.
+
 Each numbered folder is one completed evaluation. It contains its configuration, result CSVs,
 completion/control reports, and exact source snapshots. The frozen Baseline 4 results remain
 in [../results/](../results/) so the original reproduction code keeps its expected paths.

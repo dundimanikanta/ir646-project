@@ -16,3 +16,4 @@ code/modal_results/
 /model/sentence_filter_contrastive_l6/*
 !/model/sentence_filter_contrastive_l6/README.txt
 /results/filtering/
+/reproduced_results/

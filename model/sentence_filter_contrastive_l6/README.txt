@@ -10,6 +10,6 @@ The model returns raw logits. A sigmoid transform does not calibrate relevance.
 Use code/modal_filtering_contrastive.py for the separate retrieval experiment.
 
 Training metrics and sentence diagnostics:
-results/filtering/contrastive_training/full_20261202T063640_625108Z/
+experiments/contrastive_training/
 
 Weights and tokenizer assets are local and excluded from Git.

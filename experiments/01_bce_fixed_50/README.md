@@ -1,5 +1,8 @@
 # BCE filter: fixed 50%
 
+[Instructor rerun instructions](../../docs/INSTRUCTOR_RERUN.md)
+
+
 Completed: 127,600 searches, six agents, 830 questions per agent.
 
 The original MiniLM-L6 student was trained on query/sentence pairs using soft-target BCE against MiniLM-L12 teacher scores.

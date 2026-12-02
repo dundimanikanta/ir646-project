@@ -1,5 +1,8 @@
 # Contrastive filter: cutoff 0.05
 
+[Instructor rerun instructions](../../docs/INSTRUCTOR_RERUN.md)
+
+
 Completed: 127,600 searches, six agents, 830 questions per agent.
 
 MiniLM-L6 was trained on query/document groups with one relevant document and seven supplied negatives using grouped softmax cross-entropy. Sentence scoring is a transfer experiment; this model was not trained to choose a keep/drop boundary.

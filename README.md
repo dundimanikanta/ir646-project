@@ -6,6 +6,22 @@ DR-Synth fine-tuned Qwen3-Embedding-0.6B retriever on BrowseComp-Plus.
 Start with the [completed experiment index](experiments/README.md) for code, configurations,
 results, and comparisons against Baseline 4.
 
+For step-by-step execution, use the [instructor rerun guide](docs/INSTRUCTOR_RERUN.md).
+
+## Execution entry points
+
+| Stage | Actual computation | Notebook role |
+|---|---|---|
+| Baseline 4 retriever training, corpus indexing, raw replay | Python modules launched by code/modal_agentir.py | Optional controller |
+| Original BCE classifier labeling | notebooks/IR_Final_Classifier_labeling.ipynb | Runs the labeling code |
+| Original BCE classifier training | notebooks/IR_FInal_Classifier_training.ipynb | Runs the training code |
+| Contrastive classifier training | notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb | Runs the training code |
+| Filtering evaluation on BrowseComp-Plus | code/modal_filtering.py or code/modal_filtering_contrastive.py | Optional launcher and report viewer |
+
+The four completed filtering evaluations can run from terminal commands. Classifier
+training runs in the corresponding Colab notebooks. The rerun guide connects their
+checkpoint outputs to the evaluation workers.
+
 ## Project structure
 
 ~~~text

@@ -1,0 +1,78 @@
+{
+  "historical_baseline_run_id": "10200950ca96b1ec4d6b",
+  "model_artifacts": {
+    "qwen_adapter": {
+      "directory": "model/final_adapter",
+      "included_in_git": true,
+      "files": {
+        "adapter_model.safetensors": {
+          "sha256": "03e992bc5361f075b0279ec2466e2e7bff6fee052b28d3e8e1736ac537e4f733",
+          "bytes": 20234904
+        },
+        "adapter_config.json": {
+          "sha256": "b813add61092baeacc79b08ecd4607ea9aa72f20cfcef86e9334db0173997903",
+          "bytes": 1156
+        }
+      }
+    },
+    "bce": {
+      "directory": "model/sentence_filter_l6",
+      "included_in_git": false,
+      "files": {
+        "config.json": {
+          "sha256": "1890f7157c851bfea48ea028bb61d035a3f0909373a74795bc71b1e720ceccc6",
+          "bytes": 921
+        },
+        "model.safetensors": {
+          "sha256": "f25043f5e19107356463dea82e7c535038446b214487c41d015b376223601c56",
+          "bytes": 90866412
+        },
+        "tokenizer.json": {
+          "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c",
+          "bytes": 711649
+        },
+        "tokenizer_config.json": {
+          "sha256": "649e41f8cf1cb1b67acc193795ccaef07bcaa3c4e0fc7d286ba8255fab79cffa",
+          "bytes": 443
+        }
+      },
+      "bundle_id": "2b06d626fbb29f14d6b9",
+      "download_url": null
+    },
+    "contrastive": {
+      "directory": "model/sentence_filter_contrastive_l6",
+      "included_in_git": false,
+      "files": {
+        "config.json": {
+          "sha256": "ed3f7ba7cb91f0ce84f4b2c88be0748d535297a4ecd73d8324046201e6e0d2a5",
+          "bytes": 793
+        },
+        "model.safetensors": {
+          "sha256": "9cb89c779c154f783df059921b84a59dc790aa96d6539fd9f2f38c1a6e142317",
+          "bytes": 90866412
+        },
+        "tokenizer.json": {
+          "sha256": "5d0ddc7130d64c2374bc9c387e2015c56e63446a0213bbbe574c357a190cf3ca",
+          "bytes": 711492
+        },
+        "tokenizer_config.json": {
+          "sha256": "7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+          "bytes": 1272
+        },
+        "special_tokens_map.json": {
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "bytes": 695
+        },
+        "vocab.txt": {
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "bytes": 231508
+        }
+      },
+      "bundle_id": "2566c30fdb7aad807baa",
+      "download_url": null
+    }
+  },
+  "classifier_distribution": "Original classifier files must be supplied by the team; no public download URL is currently committed.",
+  "modal_volume": "ir646-agentir",
+  "modal_assets_in_git": false
+}
