@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "questions_per_agent": 830,
+  "variants": [
+    "bce",
+    "pairwise",
+    "hybrid"
+  ],
+  "keep_percent": 50,
+  "expected_searches_per_filter": 46739,
+  "expected_question_agent_rows": 1660,
+  "cohort_id": "5903828bb32d70d660a8",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "working_directory": "/Users/dundimanikanta/sem2/IR_646/project/.runtime/context_v2_two_agents50",
+  "volume_report": "/agentir/filtering/10200950ca96b1ec4d6b/drivers/cfa8f66c6f735d90c93b/context_v2_pipeline.json",
+  "command": [
+    "/Users/dundimanikanta/sem2/IR_646/project/.venv_modal/bin/python",
+    "-m",
+    "modal",
+    "run",
+    "--detach",
+    "code/modal_filtering_context_v2.py",
+    "--mode",
+    "pipeline",
+    "--variant",
+    "all",
+    "--keep-percent",
+    "50",
+    "--seconds",
+    "3600",
+    "--agents",
+    "tongyi-dr,gpt-oss-120b-high",
+    "--run-id",
+    "10200950ca96b1ec4d6b"
+  ],
+  "app_id": "ap-tN2Fi1T2rtloTZRTxJEnLu",
+  "app_url": "https://modal.com/apps/manikantadundi/main/ap-tN2Fi1T2rtloTZRTxJEnLu",
+  "launched_at": "2026-12-03T13:33:42-05:00",
+  "stage": "all_complete",
+  "old_app_stopped_at": "2026-12-03T14:26:38-05:00",
+  "last_observed_stage": "pairwise_full_running",
+  "progress_at_stop": {
+    "bce": 46739,
+    "pairwise": 25792,
+    "hybrid": 192
+  },
+  "note": "Evaluation worker hash unchanged; completed BCE is reused and pairwise continues from saved batches.",
+  "resume_history": [
+    {
+      "app_id": "ap-5ywxOlcndqoqkjgDWTJg7I",
+      "app_url": "https://modal.com/apps/manikantadundi/main/ap-5ywxOlcndqoqkjgDWTJg7I",
+      "stopped_at": "2026-12-03T14:26:38-05:00",
+      "completed_bce": true,
+      "pairwise_saved_searches": 25792,
+      "hybrid_full_started": false,
+      "local_error": "DNS/network lookup failed; exact server cancellation cause unconfirmed."
+    }
+  ],
+  "function_call_id": "fc-01M8YYDM5QPNAYJ19ENFYDW9N1",
+  "resumed_at": "2026-12-03T16:54:26-05:00",
+  "launch_method": "spawn in detached App.run; local submitter exits without waiting for results",
+  "verified_cloud_stopped_at": "2026-12-03T17:49:39-05:00"
+}

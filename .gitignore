@@ -17,3 +17,6 @@ code/modal_results/
 !/model/sentence_filter_contrastive_l6/README.txt
 /results/filtering/
 /reproduced_results/
+/model/sentence_filter_context_v2/*
+!/model/sentence_filter_context_v2/README.md
+/experiments/06_context_v2_two_agents_fixed_50

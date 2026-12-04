@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "variants": [
+    "bce",
+    "pairwise",
+    "hybrid"
+  ],
+  "searches_per_variant": 46739,
+  "question_agent_rows_per_variant": 1660,
+  "questions_per_agent": 830,
+  "baseline_delta_rows_verified": 24,
+  "checks": [
+    "all three completion records",
+    "per-question aggregates reproduce per-agent summaries",
+    "all baseline comparisons use the same two agents and questions",
+    "all three raw controls verified",
+    "common Qwen adapter,index,replay,source,andcohort identities match",
+    "all15 checkpoint file hashes match",
+    "main,runtime,andarchivedworker source hashes match"
+  ],
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5"
+}

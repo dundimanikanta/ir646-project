@@ -41,5 +41,27 @@
       "directory": "04_contrastive_cutoff_0p05",
       "status": "complete"
     }
+  ],
+  "experiment_groups": [
+    {
+      "number": 3,
+      "title": "Context-aware BCE, pairwise, and hybrid filters",
+      "directory": "experiment_3_context_filters",
+      "variants": [
+        "bce",
+        "pairwise",
+        "hybrid"
+      ],
+      "policy": {
+        "keep_percent": 50
+      },
+      "selected_agents": [
+        "tongyi-dr",
+        "gpt-oss-120b-high"
+      ],
+      "questions_per_agent": 830,
+      "searches_per_variant": 46739,
+      "status": "complete"
+    }
   ]
 }

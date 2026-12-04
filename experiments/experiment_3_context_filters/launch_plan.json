@@ -1,0 +1,35 @@
+{
+  "status": "ready_to_launch",
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "questions_per_agent": 830,
+  "variants": [
+    "bce",
+    "pairwise",
+    "hybrid"
+  ],
+  "keep_percent": 50,
+  "expected_searches_per_filter": 46739,
+  "expected_question_agent_rows": 1660,
+  "cohort_id": "5903828bb32d70d660a8",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "working_directory": "/Users/dundimanikanta/sem2/IR_646/project/.runtime/context_v2_two_agents50",
+  "volume_report": "/agentir/filtering/10200950ca96b1ec4d6b/drivers/cfa8f66c6f735d90c93b/context_v2_pipeline.json",
+  "command": [
+    "/Users/dundimanikanta/sem2/IR_646/project/.venv_modal/bin/python",
+    "code/start_context_v2.py",
+    "--variant",
+    "all",
+    "--keep-percent",
+    "50",
+    "--seconds",
+    "3600",
+    "--agents",
+    "tongyi-dr,gpt-oss-120b-high",
+    "--run-id",
+    "10200950ca96b1ec4d6b"
+  ],
+  "launch_method": "submit detached pipeline with spawn, then exit local process"
+}

@@ -1,0 +1,141 @@
+{
+  "run_id": "10200950ca96b1ec4d6b",
+  "adapter": "03e992bc5361f075b0279ec2466e2e7bff6fee052b28d3e8e1736ac537e4f733",
+  "index": "cd8ab5341a4f4c43390c",
+  "steps": "ba60b494b523f020e5f6a43b960d52ef7042efa237778622965fef76fe828e38",
+  "classifier_id": "35624909bfe88bb5a9e9",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "variant": "pairwise",
+  "filter_config": {
+    "context_mode": "prev_pos",
+    "max_length": 384,
+    "loss_type": "pairwise",
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "best_epoch": 3
+  },
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "cohort_id": "5903828bb32d70d660a8",
+  "keep_percent": 50,
+  "mode": "full",
+  "experiment_id": "4d2b650c25e050adbcad",
+  "status": "complete",
+  "volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/4d2b650c25e050adbcad",
+  "searches_total": 46739,
+  "sample_searches": null,
+  "searches_checked": 46739,
+  "new_searches": 20947,
+  "setup_seconds": 17.303153911000003,
+  "processing_seconds": 1049.1392448909999,
+  "elapsed_seconds": 1254.762286795,
+  "estimated_full_processing_minutes": 39.015705643577,
+  "retention": {
+    "original_sentences": 1327701,
+    "retained_sentences": 664976,
+    "nonempty_steps": 46737,
+    "newly_empty_steps": 0,
+    "kept_fraction": 0.5008477059217399,
+    "newly_empty_fraction": 0.0
+  },
+  "control_verified": false,
+  "summary": [
+    {
+      "agent": "tongyi-dr",
+      "questions": 830,
+      "searches": 20385,
+      "evidence_recall_5": 0.22040248907720153,
+      "evidence_ndcg_10": 0.29076407549228317,
+      "gold_recall_5": 0.26050932889360384,
+      "trajectory_union_recall_5": 0.6643809503749263
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "questions": 830,
+      "searches": 26354,
+      "evidence_recall_5": 0.25325841586950426,
+      "evidence_ndcg_10": 0.329948465246675,
+      "gold_recall_5": 0.28562529005543297,
+      "trajectory_union_recall_5": 0.5732643494390482
+    }
+  ],
+  "baseline_summary": [
+    {
+      "agent": "tongyi-dr",
+      "questions": 830,
+      "searches": 20385,
+      "evidence_recall_5": 0.2270135224857455,
+      "evidence_ndcg_10": 0.2993886408560919,
+      "gold_recall_5": 0.2700688212388838,
+      "trajectory_union_recall_5": 0.6672278491254395
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "questions": 830,
+      "searches": 26354,
+      "evidence_recall_5": 0.25766137517362236,
+      "evidence_ndcg_10": 0.3347147854946524,
+      "gold_recall_5": 0.29246784868994535,
+      "trajectory_union_recall_5": 0.5671148296148296
+    }
+  ],
+  "comparison": [
+    {
+      "agent": "tongyi-dr",
+      "metric": "evidence_recall_5",
+      "baseline": 0.2270135224857455,
+      "filtered": 0.22040248907720153,
+      "delta_percentage_points": -0.6611033408543965
+    },
+    {
+      "agent": "tongyi-dr",
+      "metric": "evidence_ndcg_10",
+      "baseline": 0.2993886408560919,
+      "filtered": 0.29076407549228317,
+      "delta_percentage_points": -0.8624565363808734
+    },
+    {
+      "agent": "tongyi-dr",
+      "metric": "gold_recall_5",
+      "baseline": 0.2700688212388838,
+      "filtered": 0.26050932889360384,
+      "delta_percentage_points": -0.9559492345279974
+    },
+    {
+      "agent": "tongyi-dr",
+      "metric": "trajectory_union_recall_5",
+      "baseline": 0.6672278491254395,
+      "filtered": 0.6643809503749263,
+      "delta_percentage_points": -0.2846898750513249
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "metric": "evidence_recall_5",
+      "baseline": 0.25766137517362236,
+      "filtered": 0.25325841586950426,
+      "delta_percentage_points": -0.44029593041181037
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "metric": "evidence_ndcg_10",
+      "baseline": 0.3347147854946524,
+      "filtered": 0.329948465246675,
+      "delta_percentage_points": -0.4766320247977407
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "metric": "gold_recall_5",
+      "baseline": 0.29246784868994535,
+      "filtered": 0.28562529005543297,
+      "delta_percentage_points": -0.6842558634512386
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "metric": "trajectory_union_recall_5",
+      "baseline": 0.5671148296148296,
+      "filtered": 0.5732643494390482,
+      "delta_percentage_points": 0.614951982421863
+    }
+  ]
+}

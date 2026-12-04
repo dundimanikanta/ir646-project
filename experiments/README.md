@@ -3,7 +3,15 @@
 Follow the [instructor rerun guide](../docs/INSTRUCTOR_RERUN.md) for exact entry points,
 checkpoint inputs, preparation, commands, completion checks, and result downloads.
 
-Each numbered folder is one completed evaluation. It contains its configuration, result CSVs,
+The completed evaluation settings are organized as follows:
+
+| Experiment | Completed settings | Coverage |
+|---|---|---|
+| Original BCE settings | Legacy run IDs 01 and 02 below | Six agents, all 830 questions each |
+| Document-contrastive settings | Legacy run IDs 03 and 04 below | Six agents, all 830 questions each |
+| [3: context-aware filters](experiment_3_context_filters/README.md) | Context BCE, pairwise, hybrid; each fixed 50% | Tongyi-DR and GPT-OSS, all 830 questions each |
+
+The legacy numbered folders each contain one evaluation's configuration, result CSVs,
 completion/control reports, and exact source snapshots. The frozen Baseline 4 results remain
 in [../results/](../results/) so the original reproduction code keeps its expected paths.
 
@@ -14,7 +22,10 @@ in [../results/](../results/) so the original reproduction code keeps its expect
 | [03](03_contrastive_fixed_50/) | Document-contrastive MiniLM-L6 | Highest-scoring 50% |
 | [04](04_contrastive_cutoff_0p05/) | Document-contrastive MiniLM-L6 | Sigmoid score ≥ 0.05 |
 
-All evaluations cover the same 127,600 searches and 4,980 question-agent rows.
+The four legacy settings above cover 127,600 searches and 4,980 question-agent rows each.
+Experiment 3 covers 46,739 searches and 1,660 rows per filter, with separate two-agent
+[comparisons](experiment_3_context_filters/comparison_by_agent.csv) and
+[means](experiment_3_context_filters/comparison_mean.csv). Its baseline uses the same two agents.
 Metrics measure offline retrieval on recorded trajectories, not final-answer accuracy.
 DS4's recorded reasoning is empty, so filtering leaves its results unchanged.
 
@@ -52,4 +63,5 @@ Run the published-result checks without a GPU or Modal account:
 
 ~~~bash
 python3 code/verify_published_experiments.py
+python3 code/verify_context_v2_results.py
 ~~~

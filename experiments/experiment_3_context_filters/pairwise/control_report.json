@@ -1,0 +1,36 @@
+{
+  "run_id": "10200950ca96b1ec4d6b",
+  "adapter": "03e992bc5361f075b0279ec2466e2e7bff6fee052b28d3e8e1736ac537e4f733",
+  "index": "cd8ab5341a4f4c43390c",
+  "steps": "ba60b494b523f020e5f6a43b960d52ef7042efa237778622965fef76fe828e38",
+  "classifier_id": "35624909bfe88bb5a9e9",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "variant": "pairwise",
+  "filter_config": {
+    "context_mode": "prev_pos",
+    "max_length": 384,
+    "loss_type": "pairwise",
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "best_epoch": 3
+  },
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "cohort_id": "5903828bb32d70d660a8",
+  "keep_percent": 100,
+  "mode": "sample",
+  "experiment_id": "d263d9ff4d2707512e2a",
+  "status": "sample_complete",
+  "volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/d263d9ff4d2707512e2a",
+  "searches_total": 46739,
+  "sample_searches": 192,
+  "searches_checked": 192,
+  "new_searches": 0,
+  "setup_seconds": 20.353765771,
+  "processing_seconds": 0.0,
+  "elapsed_seconds": 21.01653232,
+  "estimated_full_processing_minutes": null,
+  "retention": null,
+  "control_verified": true
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "checks": [
+    "agent selection canonicalization and invalid names",
+    "all five model-file checksums per variant",
+    "original full-worker archive preserved",
+    "raw controls gather across original batch boundaries",
+    "all-agent metrics match original evaluator",
+    "two-agent metrics match filtered reference,1660 rows",
+    "missing-search rejection",
+    "coordinator agent forwarding, pilot ordering, resume, active-stage persistence"
+  ],
+  "expected_searches_per_filter": 46739
+}
