@@ -195,7 +195,7 @@
       "download_url": null
     }
   },
-  "classifier_distribution": "Team-supplied Drive deliveries; download URLs are pending. See docs/ARTIFACTS.md.",
+  "classifier_distribution": "Team Drive folder supplied; artifact uploads pending. See docs/ARTIFACTS.md.",
   "modal_volume": "ir646-agentir",
   "modal_assets_in_git": false,
   "external_deliveries": [
@@ -246,5 +246,7 @@
         "sha256": "8058b9ef4a9c1e0764fec5882e10dfbafd9a1eee8137801d869305d1ed088641"
       }
     }
-  }
+  },
+  "drive_folder_url": "https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO",
+  "drive_upload_status": "pending"
 }

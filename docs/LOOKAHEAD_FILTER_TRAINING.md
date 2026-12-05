@@ -22,7 +22,7 @@ Modal image but is not executed by this experiment.
 ## Required data and weights
 
 All training and evaluation code is in GitHub. Obtain only the required large
-artifacts from the team's Drive folder; the Drive link is pending. The full-project
+artifacts from the [team's Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO); uploads are pending. The full-project
 `IR646_Qwen_Teacher_Full_Run.zip` is an optional historical delivery, not a prerequisite.
 See [artifact delivery and placement](ARTIFACTS.md).
 

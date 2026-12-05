@@ -103,7 +103,7 @@ python -m modal setup
 
 Then follow the matching guide above. Each guide states required files, checkpoint
 locations, launch commands, completion checks and result downloads. Large weights,
-datasets and indexes are delivered separately through the team's Drive; **a Drive link
-has not been added yet**. [ARTIFACTS.md](docs/ARTIFACTS.md) lists the prepared weight and data deliveries,
+datasets and indexes are delivered separately through the [team's Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO).
+**Artifact uploads are pending.** [ARTIFACTS.md](docs/ARTIFACTS.md) lists the prepared weight and data deliveries,
 their checksums and placement. The Qwen LoRA adapter is included in Git. The public
 pretrained Qwen base weights are downloaded at the pinned revision during setup.

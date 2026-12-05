@@ -6,11 +6,11 @@ Filter checkpoints, raw data, corpus indexes, full search caches and ZIP deliver
 kept outside Git. They are required for model inference or recomputation, not for checking
 the published result CSVs.
 
-**Drive link: pending team upload.** The three classifier ZIPs and the separate Qwen artifact folder below are prepared locally
+**[Team Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO) — artifact uploads pending.** The three classifier ZIPs and the separate Qwen artifact folder below are prepared locally
 in the repository's ignored `exports/` folder. Upload these artifacts to the team's Drive
-folder, then add the shared folder URL here and to `download_url` entries in
-[instructor_artifacts.json](instructor_artifacts.json). Until that link is added, request
-the required artifacts from the team. No original Modal account access is needed to rerun the
+folder, The folder URL is recorded in
+[instructor_artifacts.json](instructor_artifacts.json). Files have been prepared locally;
+their presence in Drive has not yet been verified. No original Modal account access is needed to rerun the
 latest full experiment when its input data is supplied.
 
 ## Files to upload
