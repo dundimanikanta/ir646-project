@@ -1,0 +1,31 @@
+{
+  "id": "qwen_teacher_drop_stop",
+  "title": "Qwen teacher: learned DROP/DROP_PAIR/STOP",
+  "status": "complete",
+  "run_id": "e9b15d1c0f75fb700129",
+  "teacher": "Frozen Baseline 4 fine-tuned Qwen3-Embedding-0.6B",
+  "student": "MiniLM-L6 with context attention, single/pair deletion and STOP heads",
+  "training": {
+    "train_groups": 4753,
+    "dev_groups": 485,
+    "train_states": 14173,
+    "dev_states": 1434,
+    "best_epoch": 2,
+    "actual_epochs": 5,
+    "loss": "action cross-entropy"
+  },
+  "policy": {
+    "selection": "learned DROP/DROP_PAIR/STOP"
+  },
+  "evaluation": {
+    "agents": 6,
+    "questions_per_agent": 830,
+    "question_agent_rows": 4980,
+    "searches": 127600,
+    "corpus_documents": 100195,
+    "kind": "offline retrieval on recorded trajectories"
+  },
+  "entrypoint": "code/start_full_filter.py",
+  "source_manifest": "manifest.json",
+  "artifact_delivery": "IR646_Qwen_Teacher_Full_Run.zip supplied separately by the team"
+}

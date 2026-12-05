@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "implementation": "combined_disjoint_cohorts_v1",
+  "selected_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high",
+    "qwen35-35b-a3b",
+    "ds4pro",
+    "kimi26",
+    "glm51"
+  ],
+  "questions_per_agent": 830,
+  "question_agent_rows": 4980,
+  "searches": 127600,
+  "variant": "pairwise",
+  "keep_percent": 50,
+  "classifier_id": "35624909bfe88bb5a9e9",
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "source_reports": [
+    "/data/agentir/experiment3_remaining4/1b5eea3cdedcd0c10158/family/pairwise/run_report.json",
+    "/data/agentir/experiment3_remaining4/1b5eea3cdedcd0c10158/family/remaining_agents/pairwise/run_report.json"
+  ],
+  "source_cohorts": [
+    "5903828bb32d70d660a8",
+    "1b5eea3cdedcd0c10158"
+  ]
+}

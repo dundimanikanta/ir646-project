@@ -1,0 +1,8 @@
+{
+  "original_sentences": 3696034,
+  "retained_sentences": 1111830,
+  "nonempty_steps": 103750,
+  "newly_empty_steps": 2116,
+  "kept_fraction": 0.30081703793850384,
+  "newly_empty_fraction": 0.020395180722891565
+}

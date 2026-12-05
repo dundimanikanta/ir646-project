@@ -1,112 +1,123 @@
 # Experiment 3: context-aware filters at 50% retention
 
-Status: all three evaluations completed successfully. The app finished on December 3 at 5:49 PM Eastern.
-See the [per-agent comparison](comparison_by_agent.csv), [two-agent means](comparison_mean.csv),
-and [completed pipeline report](pipeline_report.json).
-Cloud records: [resumed Modal app](https://modal.com/apps/manikantadundi/main/ap-tN2Fi1T2rtloTZRTxJEnLu)
-and [launch receipt](launch.json).
+All three filters completed evaluation across six agents: 830 questions per agent,
+4,980 question-agent rows, and 127,600 recorded searches per filter. The six-agent results
+combine the original Tongyi-DR/GPT-OSS run with the completed four-agent extension.
+The extension finished on December 5, 2026, at 1:57 PM Eastern.
 
-This comparison covers Tongyi-DR and GPT-OSS-120B only. The legacy `01`–`04` folders
-identify individual settings from the earlier original-BCE and document-contrastive runs.
-
-| Setting | Value |
-| --- | --- |
-| Agents | `tongyi-dr`, `gpt-oss-120b-high` |
-| Questions | All 830 per agent; 1,660 question-agent rows |
-| Search calls per filter | 46,739: Tongyi 20,385; GPT-OSS 26,354 |
-| Filters | Context BCE, pairwise, hybrid |
-| Retention | Top 50% per nonempty reasoning, in original order |
-| Retriever | Baseline 4 DR-Synth fine-tuned Qwen; same 100,195-document index |
-| Input limits | MiniLM 384 tokens with original previous sentence/position; Qwen 8,192 tokens |
-| Compute | Modal A100-80GB; fixed evaluation image and baseline source files |
-
-Two-agent mean scores, in percentages:
+Mean scores across six agents, in percentages:
 
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline 4 | 24.234 | 31.705 | 28.127 | 61.717 |
-| Context BCE | 23.813 | 31.220 | 27.357 | 61.924 |
-| Pairwise | 23.683 | 31.036 | 27.307 | 61.882 |
-| Hybrid | 23.874 | 31.272 | 27.498 | 62.052 |
+| Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
+| Context BCE | 25.257 | 33.006 | 28.940 | 67.609 |
+| Pairwise | 25.010 | 32.727 | 28.696 | 67.733 |
+| Hybrid | 25.268 | 33.022 | 28.992 | 67.697 |
 
-All three filters remain below Baseline 4 on the first three metrics. All improve GPT-OSS's
-trajectory-union recall. These are descriptive results for two agents, not a six-agent mean
-or a demonstrated statistically significant improvement.
+All three filters reduced the first three metrics and increased trajectory-union recall
+on average. These are descriptive comparisons; statistical significance has not been tested.
+DS4's recorded reasoning is empty. Its tiny, identical metric drift across the three
+variants is consistent with subset-batch numerical ranking variation, rather than filtering.
 
-Training computation is in [the v2 Colab notebook](../../notebooks/IR_Final_Classifier_training_v2.ipynb).
-Evaluation computation is in [the Modal Python worker](../../code/modal_filtering_context_v2.py).
-Use the five checkpoint files for each variant described in [the model README](../../model/sentence_filter_context_v2/README.md).
-The selected checkpoints and training settings are recorded in each variant's
-`experiment.json` and `training_metrics.json`. Download the checkpoint folders from the
-team's Drive delivery; their exact SHA256 identities are in those experiment configurations.
+## Files and method
 
-For fresh classifier training, first produce `clf_train.jsonl` and `clf_dev.jsonl` with the
-original labeling notebook, or use the team's supplied files with combined label hash
-`6d8110b4875a`. Install `transformers`, `huggingface_hub`, `scipy`, `pandas`, and `tqdm` before
-the v2 notebook's imports; keep Colab's CUDA-enabled Torch. Set `DATA_DIR` explicitly to the
-intended `classifier_data` folder, then run the three ablation cells. The supplied model
-configuration records Transformers 5.22.1, but the full historical package environment was
-not captured. Fresh training may produce different weights; exact evaluation reproduction
-uses the supplied, hash-verified checkpoints. Evaluation loading was checked with Torch 2.7.1
-and Transformers 4.53.2 in the fixed Modal image.
+```text
+all_agents/                       Completed six-agent comparisons
+  <variant>/results/              Question metrics and per-agent summaries
+  <variant>/merge_report.json     Coverage and source-cohort identities
+bce/, pairwise/, hybrid/          Original two-agent reports and training metadata
+remaining_agents/                Four-agent reports, results, and extension source
+source/                          Original evaluation worker and launcher
+```
 
-The agent selection is part of every cache and report identity. Controls gather the exact
-matching unfiltered Baseline 4 search results, including batches crossing original boundaries.
-Metrics use only the selected agents and all their questions. The baseline comparison is
-the same two rows of the original per-agent Baseline 4 results; no partial questions are sampled.
+Use the [six-agent means](all_agents/comparison_mean.csv),
+[per-agent comparison](all_agents/comparison_by_agent.csv), and
+[extension completion report](remaining_agents/extension_pipeline.json).
+The [extension record](../../docs/EXPERIMENT3_REMAINING_AGENTS.md) explains how the two
+cohorts were combined and checked.
 
-## Run
+Training runs in the [v2 Colab notebook](../../notebooks/IR_Final_Classifier_training_v2.ipynb).
+Evaluation runs in [modal_filtering_context_v2.py](../../code/modal_filtering_context_v2.py).
+The three MiniLM-L6 classifiers use the original teacher-generated sentence labels:
+soft-target BCE, within-turn pairwise ranking, and hybrid ranking/BCE. This experiment
+does not use the seven negative documents to retrain these filters.
 
-Use the setup and baseline preparation in [the instructor guide](../../docs/INSTRUCTOR_RERUN.md).
-Run from a clean checkout whose six baseline source files match the historical manifest;
-the active local experiment uses an isolated checkout to preserve other training edits.
-Install `code/requirements-filtering.txt`, authenticate with `python -m modal setup`,
-and supply all three checkpoint folders before launching. The archived worker in
-`source/` is identical to `code/modal_filtering_context_v2.py`; copy it back into `code/`
-if reproducing this run after changing the active worker. Do not run the snapshot directly
-from `source/`, because the worker resolves model paths relative to its location.
+Each sentence is scored using its search query, original previous sentence, and position,
+with a 384-token pair limit. For nonempty reasoning, the policy retains
+`max(1, round(n * 0.5))` highest-scoring sentences in original order. The search query is
+preserved. Retrieval uses the frozen Baseline 4 fine-tuned Qwen and the same
+100,195-document index. The metrics measure offline retrieval on recorded trajectories.
+
+## Setup and rerun all six agents
+
+From the repository root, follow the environment and Baseline 4 preparation in the
+[instructor guide](../../docs/INSTRUCTOR_RERUN.md). Use a clean checkout so the historical
+baseline source hashes match. Supply the three trained checkpoint folders as described in
+the [checkpoint README](../../model/sentence_filter_context_v2/README.md):
+
+```text
+model/sentence_filter_context_v2/{bce,pairwise,hybrid}/
+  config.json
+  model.safetensors
+  tokenizer.json
+  tokenizer_config.json
+  filter_config.json
+```
+
+The files are supplied separately by the team. Their SHA256 values and training settings
+are recorded in each original variant's `experiment.json` and `training_metrics.json`.
+Check the supplied weights before starting:
 
 ```bash
+python3 code/verify_context_v2_results.py --check-weights
+```
+
+Install `code/requirements-filtering.txt`, authenticate to your own Modal account, and use
+the prepared `ir646-agentir` volume in that account/environment. A volume with the same name
+in another account does not share the team's artifacts. If the active evaluator has changed,
+restore the archived worker into `code/` in a disposable checkout before launching:
+
+```bash
+cp experiments/experiment_3_context_filters/source/modal_filtering_context_v2.py \
+  code/modal_filtering_context_v2.py
 python code/start_context_v2.py \
   --variant all --keep-percent 50 --seconds 3600 \
-  --agents tongyi-dr,gpt-oss-120b-high \
+  --agents tongyi-dr,gpt-oss-120b-high,qwen35-35b-a3b,ds4pro,kimi26,glm51 \
   --run-id 10200950ca96b1ec4d6b
 ```
 
-The coordinator completes inspection, raw control, and filtered sample for all three filters
-before running their full two-agent evaluations sequentially. Each full invocation resumes
-its saved batches, so time-limited slices continue automatically. Stop on a failed control.
-Do not launch overlapping invocations of the same cohort and policy.
-The [launcher](../../code/start_context_v2.py) submits a detached cloud call and exits;
-it does not keep a local results wait open. Its receipt contains the app and function-call IDs.
-Internet is needed for submission, status checks, and downloads; the laptop can disconnect
-after successful submission. Results persist in the Modal volume and can be downloaded later.
+This reruns the six-agent experiment as one cohort. The published comparison was assembled
+from two completed cohorts, so tiny numerical differences from batch grouping are possible.
+The launcher uses the currently selected Modal profile/environment. It submits a detached
+coordinator, prints the app/function-call IDs and receipt path, then exits. The laptop can
+disconnect after successful submission.
 
-For one filter, replace `--variant all` with `bce`, `pairwise`, or `hybrid`.
-For individual stages, run `python -m modal run code/modal_filtering_context_v2.py`
-with `--mode inspect`, `--mode sample --keep-percent 100`,
-`--mode sample --keep-percent 50`, then `--mode full --keep-percent 50` with the same
-`--agents` argument. Use 600-second samples and up to 3,600 seconds per full slice.
+The coordinator runs inspection, the keep-everything baseline control, and a filtered sample
+for each variant before its complete evaluation. A failed control stops the pipeline.
+Full invocations resume saved batches until completion; `--seconds` limits an invocation,
+not total coverage. Do not launch overlapping calls for the same cohort and policy.
+To evaluate one filter, replace `--variant all` with `bce`, `pairwise`, or `hybrid`.
 
-## Outputs
+## Check completion and download
 
-Each variant folder contains its configuration, control/sample/full reports, and result CSVs.
-All three completed 46,739 checked searches and
-1,660 question-agent rows, with two summary rows. The reported metrics are Evidence R@5,
-Evidence nDCG@10, Gold R@5, and trajectory-union R@5; sentence retention is recorded too.
+Inspect the submitted app logs in Modal. The coordinator prints `volume_report`; download
+that JSON from `ir646-agentir` using the path from this new run:
 
-The worker prints the remote progress/result paths. Operational local files are under
-`results/filtering/context_v2/cohort_<id>/<variant>/worker_<hash>/`.
-The remote checkpoints persist if the local launcher disconnects.
-The launch-and-exit helper does not automatically download final CSVs. After the progress
-report says `all_complete`, use the printed `volume_results_dir` for each variant. For example,
-the historical result path for a selected variant can be read from its saved run report:
+```bash
+PIPELINE_PATH="/agentir/.../context_v2_pipeline.json"  # value printed by your run
+mkdir -p reproduced_results/experiment_3
+python -m modal volume get ir646-agentir "$PIPELINE_PATH" \
+  reproduced_results/experiment_3/pipeline_report.json
+```
+
+Require `status: complete` and `stage: all_complete`. For each variant, require
+`searches_checked: 127600`, six summary rows with 830 questions each, and a passing control.
+Read its result directory from the newly downloaded pipeline report:
 
 ```bash
 VARIANT="bce"  # pairwise or hybrid
-EXP="experiments/experiment_3_context_filters"
-REMOTE_DIR=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["volume_results_dir"])' \
-  "$EXP/$VARIANT/run_report.json")
+REMOTE_DIR=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["variants"][sys.argv[2]]["full"]["volume_results_dir"])' \
+  reproduced_results/experiment_3/pipeline_report.json "$VARIANT")
 OUT="reproduced_results/experiment_3/$VARIANT"
 mkdir -p "$OUT"
 for NAME in summary_by_agent.csv question_metrics.csv comparison_by_agent.csv complete.json; do
@@ -114,19 +125,39 @@ for NAME in summary_by_agent.csv question_metrics.csv comparison_by_agent.csv co
 done
 ```
 
-Confirm that the newly printed result path and source/checkpoint identities match the saved
-run report before using a historical path. New source or checkpoint bytes create a different
-result path. An existing completed cache returns the saved results; use a fresh prepared Modal
-environment from the instructor guide when independent recomputation is required.
+Repeat for all three variants. Compare question coverage and metrics with
+`all_agents/<variant>/results/`. Question and summary CSVs use fractions; combined comparison
+tables use percentages and percentage-point deltas. Use a fresh prepared Modal environment
+to recompute results instead of returning an existing completed cache.
 
-Combined comparison CSVs use percentages and percentage-point deltas. Per-variant result
-CSVs use fractions. Pairwise's final elapsed time covers only its resumed portion; it is
-not the duration of the complete pairwise evaluation.
+## Retrain the classifiers
 
-Validate the committed results without a GPU or Modal account:
+Produce `clf_train.jsonl` and `clf_dev.jsonl` with the
+[original labeling notebook](../../notebooks/IR_Final_Classifier_labeling.ipynb), or obtain
+the team's supplied label files with combined label hash `6d8110b4875a`. Open the v2
+training notebook in Colab with a GPU, install `transformers`, `huggingface_hub`, `scipy`,
+`pandas`, and `tqdm` before its imports, and keep Colab's CUDA-enabled Torch. Set `DATA_DIR`
+to the label folder and run the three ablation cells. Place the resulting checkpoints in
+the directories above before evaluation.
 
-```bash
-python3 code/verify_context_v2_results.py
-# Also validate the separately supplied checkpoint files:
-python3 code/verify_context_v2_results.py --check-weights
-```
+The complete historical training environment was not captured; fresh training can produce
+different weights. Exact evaluation reproduction uses the supplied checkpoints. Their
+loading was checked in the fixed evaluation image with Torch 2.7.1 and Transformers 4.53.2.
+
+## Original two-agent archive
+
+The December 3 run evaluated Tongyi-DR and GPT-OSS-120B: 46,739 searches and 1,660 rows per
+filter. Those files remain unchanged in the original variant directories, alongside the
+[pipeline report](pipeline_report.json) and [two-agent comparison](comparison_mean.csv).
+Its means are:
+
+| Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline 4: two agents | 24.234 | 31.705 | 28.127 | 61.717 |
+| Context BCE | 23.813 | 31.220 | 27.357 | 61.924 |
+| Pairwise | 23.683 | 31.036 | 27.307 | 61.882 |
+| Hybrid | 23.874 | 31.272 | 27.498 | 62.052 |
+
+Run `python3 code/verify_context_v2_results.py` to check this historical two-agent archive
+without a GPU or Modal account. The remaining four agents contributed another 80,861
+searches and 3,320 rows per filter; the six-agent tables above include both cohorts.

@@ -1,0 +1,29 @@
+{
+  "status": "submitted",
+  "app_id": "ap-wrRfSlRcrq6yStso9jzdKk",
+  "function_call_id": "fc-01M93E8R6TZVV55653DES9E8R1",
+  "profile": "ir646-new",
+  "workspace": "manikantaganeni",
+  "detached": true,
+  "experiment": 3,
+  "variants": [
+    "bce",
+    "pairwise",
+    "hybrid"
+  ],
+  "keep_percent": 50,
+  "selected_agents": [
+    "qwen35-35b-a3b",
+    "ds4pro",
+    "kimi26",
+    "glm51"
+  ],
+  "questions_per_agent": 830,
+  "searches_per_filter": 80861,
+  "preserved_original_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "runtime_directory": "/Users/dundimanikanta/sem2/IR_646/project/.runtime/context_v2_remaining_four50",
+  "volume": "ir646-agentir"
+}

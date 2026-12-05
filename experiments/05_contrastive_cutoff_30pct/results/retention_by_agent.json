@@ -1,0 +1,81 @@
+{
+  "run_id": "10200950ca96b1ec4d6b",
+  "adapter": "03e992bc5361f075b0279ec2466e2e7bff6fee052b28d3e8e1736ac537e4f733",
+  "index": "cd8ab5341a4f4c43390c",
+  "steps": "ba60b494b523f020e5f6a43b960d52ef7042efa237778622965fef76fe828e38",
+  "classifier_id": "2566c30fdb7aad807baa",
+  "worker_sha256": "b73d084bcf7f40c9d872be293376db60c2666ac278c2013c1e08ff811a558952",
+  "status": "complete",
+  "score_cache_id": "0238e198829532492141",
+  "target_kept_fraction": 0.3,
+  "raw_logit_cutoff": -9.1875,
+  "score_threshold": 0.00010229985472581486,
+  "worker_logit_boundary": -9.1875,
+  "sentence_units": 3696034,
+  "retained_units": 1111830,
+  "kept_fraction": 0.30081703793850384,
+  "score_ties_at_boundary": 3563,
+  "by_agent": [
+    {
+      "agent": "tongyi-dr",
+      "searches": 20385,
+      "sentence_units": 222098,
+      "retained_units": 79918,
+      "retained_fraction": 0.3598321461697089,
+      "nonempty_reasonings": 20385,
+      "newly_empty_reasonings": 1079,
+      "newly_empty_fraction": 0.052931076772136376
+    },
+    {
+      "agent": "gpt-oss-120b-high",
+      "searches": 26354,
+      "sentence_units": 1105603,
+      "retained_units": 371890,
+      "retained_fraction": 0.3363684794632431,
+      "nonempty_reasonings": 26352,
+      "newly_empty_reasonings": 4,
+      "newly_empty_fraction": 0.00015179113539769278
+    },
+    {
+      "agent": "qwen35-35b-a3b",
+      "searches": 17891,
+      "sentence_units": 186216,
+      "retained_units": 71165,
+      "retained_fraction": 0.38216372384757485,
+      "nonempty_reasonings": 17891,
+      "newly_empty_reasonings": 768,
+      "newly_empty_fraction": 0.04292661114526857
+    },
+    {
+      "agent": "ds4pro",
+      "searches": 23848,
+      "sentence_units": 0,
+      "retained_units": 0,
+      "retained_fraction": null,
+      "nonempty_reasonings": 0,
+      "newly_empty_reasonings": 0,
+      "newly_empty_fraction": null
+    },
+    {
+      "agent": "kimi26",
+      "searches": 22630,
+      "sentence_units": 1073491,
+      "retained_units": 207543,
+      "retained_fraction": 0.19333464369985404,
+      "nonempty_reasonings": 22630,
+      "newly_empty_reasonings": 23,
+      "newly_empty_fraction": 0.0010163499779054352
+    },
+    {
+      "agent": "glm51",
+      "searches": 16492,
+      "sentence_units": 1108626,
+      "retained_units": 381314,
+      "retained_fraction": 0.34395188278102806,
+      "nonempty_reasonings": 16492,
+      "newly_empty_reasonings": 242,
+      "newly_empty_fraction": 0.014673781227261703
+    }
+  ],
+  "interpretation": "Cutoff chosen from pooled unlabeled BrowseComp sentence scores for a compression budget. All tied boundary scores are retained. Retention varies by reasoning; this is not a per-reasoning 30% rule or an estimate of relevance."
+}

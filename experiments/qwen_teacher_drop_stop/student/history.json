@@ -1,0 +1,162 @@
+[
+  {
+    "epoch": 1,
+    "training_pass_loss": 2.5702466619825457,
+    "train": {
+      "states": 14173,
+      "loss": 2.523222716387861,
+      "action_accuracy": 0.33895434982008044,
+      "teacher_stop_fraction": 0.3353559585126649,
+      "predicted_stop_fraction": 0.9442602130812108,
+      "always_stop_accuracy": 0.3353559585126649,
+      "teacher_pair_fraction": 0.48472447611655967,
+      "predicted_pair_fraction": 0.0,
+      "stop_precision": 0.3276544870357917,
+      "stop_recall": 0.9225752156532716
+    },
+    "dev": {
+      "states": 1434,
+      "loss": 2.393703197974665,
+      "action_accuracy": 0.3333333333333333,
+      "teacher_stop_fraction": 0.3382147838214784,
+      "predicted_stop_fraction": 0.9463040446304045,
+      "always_stop_accuracy": 0.3382147838214784,
+      "teacher_pair_fraction": 0.4909344490934449,
+      "predicted_pair_fraction": 0.0,
+      "stop_precision": 0.3264554163596168,
+      "stop_recall": 0.9134020618556701
+    },
+    "optimizer_updates": 3544,
+    "skipped_updates": 0,
+    "best_epoch": 1,
+    "bad_epochs": 0
+  },
+  {
+    "epoch": 2,
+    "training_pass_loss": 2.523832895573086,
+    "train": {
+      "states": 14173,
+      "loss": 2.4905489180451275,
+      "action_accuracy": 0.34036548366612573,
+      "teacher_stop_fraction": 0.3353559585126649,
+      "predicted_stop_fraction": 0.9424962957736541,
+      "always_stop_accuracy": 0.3353559585126649,
+      "teacher_pair_fraction": 0.48472447611655967,
+      "predicted_pair_fraction": 0.003033937768997389,
+      "stop_precision": 0.3294654888456356,
+      "stop_recall": 0.9259415106248685
+    },
+    "dev": {
+      "states": 1434,
+      "loss": 2.387350049288099,
+      "action_accuracy": 0.33542538354253837,
+      "teacher_stop_fraction": 0.3382147838214784,
+      "predicted_stop_fraction": 0.9470013947001394,
+      "always_stop_accuracy": 0.3382147838214784,
+      "teacher_pair_fraction": 0.4909344490934449,
+      "predicted_pair_fraction": 0.001394700139470014,
+      "stop_precision": 0.3284241531664212,
+      "stop_recall": 0.9195876288659793
+    },
+    "optimizer_updates": 7088,
+    "skipped_updates": 0,
+    "best_epoch": 2,
+    "bad_epochs": 0
+  },
+  {
+    "epoch": 3,
+    "training_pass_loss": 2.4849640265352124,
+    "train": {
+      "states": 14173,
+      "loss": 2.3845569566168208,
+      "action_accuracy": 0.3550412756649968,
+      "teacher_stop_fraction": 0.3353559585126649,
+      "predicted_stop_fraction": 0.7335779298666478,
+      "always_stop_accuracy": 0.3353559585126649,
+      "teacher_pair_fraction": 0.48472447611655967,
+      "predicted_pair_fraction": 0.25668524659563957,
+      "stop_precision": 0.43560642493026835,
+      "stop_recall": 0.9528718703976435
+    },
+    "dev": {
+      "states": 1434,
+      "loss": 2.3976063958656257,
+      "action_accuracy": 0.3319386331938633,
+      "teacher_stop_fraction": 0.3382147838214784,
+      "predicted_stop_fraction": 0.7154811715481172,
+      "always_stop_accuracy": 0.3382147838214784,
+      "teacher_pair_fraction": 0.4909344490934449,
+      "predicted_pair_fraction": 0.27615062761506276,
+      "stop_precision": 0.43762183235867447,
+      "stop_recall": 0.9257731958762887
+    },
+    "optimizer_updates": 10632,
+    "skipped_updates": 0,
+    "best_epoch": 2,
+    "bad_epochs": 1
+  },
+  {
+    "epoch": 4,
+    "training_pass_loss": 2.3818626602331503,
+    "train": {
+      "states": 14173,
+      "loss": 2.21365087339257,
+      "action_accuracy": 0.3863684470472024,
+      "teacher_stop_fraction": 0.3353559585126649,
+      "predicted_stop_fraction": 0.34092993720454384,
+      "always_stop_accuracy": 0.3353559585126649,
+      "teacher_pair_fraction": 0.48472447611655967,
+      "predicted_pair_fraction": 0.5154871939603471,
+      "stop_precision": 0.699296357615894,
+      "stop_recall": 0.7109194193141174
+    },
+    "dev": {
+      "states": 1434,
+      "loss": 2.475656844650212,
+      "action_accuracy": 0.2859135285913529,
+      "teacher_stop_fraction": 0.3382147838214784,
+      "predicted_stop_fraction": 0.32496513249651326,
+      "always_stop_accuracy": 0.3382147838214784,
+      "teacher_pair_fraction": 0.4909344490934449,
+      "predicted_pair_fraction": 0.5292887029288703,
+      "stop_precision": 0.6673819742489271,
+      "stop_recall": 0.6412371134020619
+    },
+    "optimizer_updates": 14176,
+    "skipped_updates": 0,
+    "best_epoch": 2,
+    "bad_epochs": 2
+  },
+  {
+    "epoch": 5,
+    "training_pass_loss": 2.2384935121273677,
+    "train": {
+      "states": 14173,
+      "loss": 2.0149575897848555,
+      "action_accuracy": 0.44337825442743245,
+      "teacher_stop_fraction": 0.3353559585126649,
+      "predicted_stop_fraction": 0.323925774359698,
+      "always_stop_accuracy": 0.3353559585126649,
+      "teacher_pair_fraction": 0.48472447611655967,
+      "predicted_pair_fraction": 0.608692584491639,
+      "stop_precision": 0.7852319756044435,
+      "stop_recall": 0.7584683357879234
+    },
+    "dev": {
+      "states": 1434,
+      "loss": 2.5538646371962406,
+      "action_accuracy": 0.27824267782426776,
+      "teacher_stop_fraction": 0.3382147838214784,
+      "predicted_stop_fraction": 0.29497907949790797,
+      "always_stop_accuracy": 0.3382147838214784,
+      "teacher_pair_fraction": 0.4909344490934449,
+      "predicted_pair_fraction": 0.6520223152022315,
+      "stop_precision": 0.7304964539007093,
+      "stop_recall": 0.6371134020618556
+    },
+    "optimizer_updates": 17720,
+    "skipped_updates": 0,
+    "best_epoch": 2,
+    "bad_epochs": 3
+  }
+]

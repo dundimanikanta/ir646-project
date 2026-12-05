@@ -1,0 +1,31 @@
+# Full Qwen-teacher MiniLM filter checkpoint
+
+Place the supplied checkpoint files directly in this directory:
+
+```text
+filter_config.json
+heads.safetensors
+encoder/
+  config.json
+  model.safetensors
+tokenizer/
+  tokenizer_config.json
+  special_tokens_map.json
+  tokenizer.json
+  vocab.txt
+```
+
+The complete checkpoint is in the team's `IR646_Qwen_Teacher_Full_Run.zip`, under
+`model/minilm_drop_stop/`. Large weights are distributed separately from GitHub;
+the team Drive sharing link is pending. See the
+[setup, inference, and training guide](../../docs/LOOKAHEAD_FILTER_TRAINING.md)
+for archive verification, installation, and exact commands.
+
+This is the `minilm_context_single_pair_stop_v1` checkpoint from full run
+`e9b15d1c0f75fb700129`, selected at epoch two. It contains the MiniLM encoder,
+sentence-attention layer, single-deletion/pair-deletion/STOP heads, and tokenizer.
+It filters reasoning without loading Qwen or downloading public weights. Frozen
+Qwen supplies retrieval measurements during target generation.
+
+The full evaluation retained 99.9758% of sentences and did not improve Baseline 4.
+This checkpoint is supplied to reproduce the completed experiment.

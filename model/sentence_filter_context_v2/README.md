@@ -42,4 +42,4 @@ inputs; use [modal_filtering_context_v2.py](../../code/modal_filtering_context_v
 All three checkpoints passed a Modal CPU loading/scoring check with the evaluation image's
 Torch 2.7.1 and Transformers 4.53.2. Four development examples per model differed from the
 saved training predictions by at most 0.00256 in raw logit. This is a compatibility check;
-the completed two-agent BrowseComp results are recorded in Experiment 3.
+the completed six-agent BrowseComp results are recorded in Experiment 3.

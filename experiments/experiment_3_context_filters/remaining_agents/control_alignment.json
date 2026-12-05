@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "original_batches_checked": [
+    55616,
+    55680,
+    76480,
+    76544,
+    99712,
+    99776,
+    104192,
+    104256,
+    119296,
+    119360
+  ],
+  "selected_sample_batches": [
+    8896,
+    29760,
+    52992,
+    57472,
+    72576
+  ],
+  "selected_sample_searches": 320,
+  "maximum_score_difference": 4.172325134277344e-07,
+  "score_tolerance_unchanged": 0.0001,
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "alignment_source_sha256": "f68f0c458dd2c22eb2ec4f845289cfba0250e780c288c97e912287eba9b86bd0",
+  "method": "Fresh original global encoder/FAISS batches; original strict checks; no copied baseline hits"
+}

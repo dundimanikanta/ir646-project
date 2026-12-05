@@ -40,6 +40,16 @@
       },
       "directory": "04_contrastive_cutoff_0p05",
       "status": "complete"
+    },
+    {
+      "id": "05_contrastive_cutoff_30pct",
+      "title": "Contrastive filter: pooled 30% retention cutoff",
+      "family": "contrastive",
+      "policy": {
+        "score_threshold": 0.00010229985472581486
+      },
+      "directory": "05_contrastive_cutoff_30pct",
+      "status": "complete"
     }
   ],
   "experiment_groups": [
@@ -57,11 +67,30 @@
       },
       "selected_agents": [
         "tongyi-dr",
-        "gpt-oss-120b-high"
+        "gpt-oss-120b-high",
+        "qwen35-35b-a3b",
+        "ds4pro",
+        "kimi26",
+        "glm51"
       ],
       "questions_per_agent": 830,
-      "searches_per_variant": 46739,
-      "status": "complete"
+      "searches_per_variant": 127600,
+      "status": "complete",
+      "question_agent_rows_per_variant": 4980,
+      "result_directory": "experiment_3_context_filters/all_agents",
+      "evaluation_cohorts": "Original two agents plus disjoint remaining four, merged without changing original rows"
+    },
+    {
+      "title": "Qwen-teacher DROP/DROP_PAIR/STOP",
+      "directory": "qwen_teacher_drop_stop",
+      "status": "complete",
+      "run_id": "e9b15d1c0f75fb700129",
+      "agents": 6,
+      "questions_per_agent": 830,
+      "searches": 127600,
+      "question_agent_rows": 4980
     }
-  ]
+  ],
+  "full_evaluation_settings": 9,
+  "distinct_filter_checkpoints": 6
 }

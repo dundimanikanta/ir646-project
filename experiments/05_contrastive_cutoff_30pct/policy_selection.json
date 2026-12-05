@@ -1,0 +1,15 @@
+{
+  "score_threshold": 0.00010229985472581486,
+  "raw_logit_cutoff": -9.1875,
+  "target_kept_fraction": 0.3,
+  "sentence_units": 3696034,
+  "retained_units": 1111830,
+  "kept_fraction": 0.30081703793850384,
+  "score_ties_at_boundary": 3563,
+  "score_cache_id": "0238e198829532492141",
+  "worker_sha256": "b73d084bcf7f40c9d872be293376db60c2666ac278c2013c1e08ff811a558952",
+  "classifier_id": "2566c30fdb7aad807baa",
+  "method": "Highest raw-score cutoff retaining at least30% of the pooled cached BrowseComp sentence units; include tied boundary scores.",
+  "uses_relevance_labels": false,
+  "per_reasoning_quota": false
+}

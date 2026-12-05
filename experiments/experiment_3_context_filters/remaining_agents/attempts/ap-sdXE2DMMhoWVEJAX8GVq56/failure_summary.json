@@ -1,0 +1,4 @@
+{
+  "status": "failed_before_full_evaluation",
+  "error": "Baseline control score mismatch on Qwen-agent subset; original batch grouping will be restored without changing validation."
+}

@@ -70,9 +70,162 @@
       },
       "bundle_id": "2566c30fdb7aad807baa",
       "download_url": null
+    },
+    "context_bce": {
+      "directory": "model/sentence_filter_context_v2/bce",
+      "included_in_git": false,
+      "files": {
+        "config.json": {
+          "sha256": "1890f7157c851bfea48ea028bb61d035a3f0909373a74795bc71b1e720ceccc6",
+          "bytes": 921
+        },
+        "filter_config.json": {
+          "sha256": "ef420f5cec4141c7f392eade295c6c3f58520b521037e6047617c7f12de385ed",
+          "bytes": 145
+        },
+        "model.safetensors": {
+          "sha256": "91b2496e927ce8183d759a8ef8e7cfa1d623cfb7d18edcc3e0f9b6e373e2a4b8",
+          "bytes": 90866412
+        },
+        "tokenizer.json": {
+          "sha256": "50a836aee2232c214d217a5c8d496ce92235978f70f113a1408087f932002c13",
+          "bytes": 711649
+        },
+        "tokenizer_config.json": {
+          "sha256": "649e41f8cf1cb1b67acc193795ccaef07bcaa3c4e0fc7d286ba8255fab79cffa",
+          "bytes": 443
+        }
+      },
+      "bundle_id": "bba85515da87249e507b",
+      "download_url": null
+    },
+    "context_pairwise": {
+      "directory": "model/sentence_filter_context_v2/pairwise",
+      "included_in_git": false,
+      "files": {
+        "config.json": {
+          "sha256": "1890f7157c851bfea48ea028bb61d035a3f0909373a74795bc71b1e720ceccc6",
+          "bytes": 921
+        },
+        "filter_config.json": {
+          "sha256": "114baf0dc64c08f97063cf39f122992a008ef595c41543b9e8f40dd1084a637b",
+          "bytes": 150
+        },
+        "model.safetensors": {
+          "sha256": "cb80be389a0c67119b2a07c7c8a95903390b92fe3176c6f0e4ceeeacedcde692",
+          "bytes": 90866412
+        },
+        "tokenizer.json": {
+          "sha256": "50a836aee2232c214d217a5c8d496ce92235978f70f113a1408087f932002c13",
+          "bytes": 711649
+        },
+        "tokenizer_config.json": {
+          "sha256": "649e41f8cf1cb1b67acc193795ccaef07bcaa3c4e0fc7d286ba8255fab79cffa",
+          "bytes": 443
+        }
+      },
+      "bundle_id": "35624909bfe88bb5a9e9",
+      "download_url": null
+    },
+    "context_hybrid": {
+      "directory": "model/sentence_filter_context_v2/hybrid",
+      "included_in_git": false,
+      "files": {
+        "config.json": {
+          "sha256": "1890f7157c851bfea48ea028bb61d035a3f0909373a74795bc71b1e720ceccc6",
+          "bytes": 921
+        },
+        "filter_config.json": {
+          "sha256": "0ff92c76f5e59599d17eee359ad3b5a71d6ff3fade8e320eb7751e74af19a9bb",
+          "bytes": 148
+        },
+        "model.safetensors": {
+          "sha256": "cc9aee6e71457e26e435e4a2c35ed1c41ec7fc6f7cd9f0177a0a36fca6549828",
+          "bytes": 90866412
+        },
+        "tokenizer.json": {
+          "sha256": "50a836aee2232c214d217a5c8d496ce92235978f70f113a1408087f932002c13",
+          "bytes": 711649
+        },
+        "tokenizer_config.json": {
+          "sha256": "649e41f8cf1cb1b67acc193795ccaef07bcaa3c4e0fc7d286ba8255fab79cffa",
+          "bytes": 443
+        }
+      },
+      "bundle_id": "c3cd045e57920f850b30",
+      "download_url": null
+    },
+    "drop_stop": {
+      "directory": "model/minilm_drop_stop",
+      "included_in_git": false,
+      "files": {
+        "encoder/config.json": {
+          "sha256": "1442467371a037ab13c2024a37120cca094065cba3e4e94d2ab22802d2dbe87b",
+          "bytes": 773
+        },
+        "encoder/model.safetensors": {
+          "sha256": "462217ecf4e79fdbc9a4beb18c512067557e4e8d9b2970112d0e942d68cde99c",
+          "bytes": 90864192
+        },
+        "filter_config.json": {
+          "sha256": "e71446a4e3ca69045eeeafcefef0ec6389aab109834192d79fd563c691c83b72",
+          "bytes": 612
+        },
+        "heads.safetensors": {
+          "sha256": "1a6da8858ec7c183697af801f07e7e1baca29ce34d1f70dfdbdbc138e740ccf1",
+          "bytes": 4146912
+        },
+        "tokenizer/special_tokens_map.json": {
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "bytes": 695
+        },
+        "tokenizer/tokenizer.json": {
+          "sha256": "50a836aee2232c214d217a5c8d496ce92235978f70f113a1408087f932002c13",
+          "bytes": 711649
+        },
+        "tokenizer/tokenizer_config.json": {
+          "sha256": "7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+          "bytes": 1272
+        },
+        "tokenizer/vocab.txt": {
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "bytes": 231508
+        }
+      },
+      "download_url": null
     }
   },
-  "classifier_distribution": "Original classifier files must be supplied by the team; no public download URL is currently committed.",
+  "classifier_distribution": "Team-supplied Drive deliveries; download URLs are pending. See docs/ARTIFACTS.md.",
   "modal_volume": "ir646-agentir",
-  "modal_assets_in_git": false
+  "modal_assets_in_git": false,
+  "external_deliveries": [
+    {
+      "filename": "IR646_Original_BCE_Filter.zip",
+      "bytes": 83540557,
+      "sha256": "075eadbc0a1751a3d7265343c7d295857a06e06270ae1eb285473cad02e9eadf",
+      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
+      "download_url": null
+    },
+    {
+      "filename": "IR646_Document_Contrastive_Filter.zip",
+      "bytes": 84092057,
+      "sha256": "75ba5a58b908756d7df5e4bf50ce3276ab003c69fb2798f90f2f9cb4acaa2525",
+      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
+      "download_url": null
+    },
+    {
+      "filename": "IR646_Experiment3_Context_Filters.zip",
+      "bytes": 250621433,
+      "sha256": "01841bf1ae7da33d01414d7220822d54119cd424ce989747134d59c05eae907c",
+      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
+      "download_url": null
+    },
+    {
+      "filename": "IR646_Qwen_Teacher_Full_Run.zip",
+      "bytes": 821443643,
+      "sha256": "5fdfbe3c6fd0959ce068c57235169e2b79929ae47a24a579a351fa4d96be2f86",
+      "placement": "Extract outside the repository, then follow docs/LOOKAHEAD_FILTER_TRAINING.md.",
+      "download_url": null
+    }
+  ]
 }

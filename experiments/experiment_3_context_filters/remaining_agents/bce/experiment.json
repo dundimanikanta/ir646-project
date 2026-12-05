@@ -1,0 +1,46 @@
+{
+  "name": "Context v2 bce, remaining four agents, fixed50%",
+  "status": "complete",
+  "baseline_run_id": "10200950ca96b1ec4d6b",
+  "variant": "bce",
+  "keep_percent": 50,
+  "checkpoint_directory": "model/sentence_filter_context_v2/bce",
+  "training_run_name": "ms-marco-MiniLM-L-6-v2_prev_pos_bce_lr2e-05_ep4_T1_bs32_s42",
+  "filter_config": {
+    "context_mode": "prev_pos",
+    "max_length": 384,
+    "loss_type": "bce",
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "best_epoch": 2
+  },
+  "checkpoint_files_sha256": {
+    "config.json": "1890f7157c851bfea48ea028bb61d035a3f0909373a74795bc71b1e720ceccc6",
+    "filter_config.json": "ef420f5cec4141c7f392eade295c6c3f58520b521037e6047617c7f12de385ed",
+    "model.safetensors": "91b2496e927ce8183d759a8ef8e7cfa1d623cfb7d18edcc3e0f9b6e373e2a4b8",
+    "tokenizer.json": "50a836aee2232c214d217a5c8d496ce92235978f70f113a1408087f932002c13",
+    "tokenizer_config.json": "649e41f8cf1cb1b67acc193795ccaef07bcaa3c4e0fc7d286ba8255fab79cffa"
+  },
+  "training_labels_sha256_12": "6d8110b4875a",
+  "protocol": "Same Baseline 4 fine-tuned Qwen and corpus index; Tongyi-DR and GPT-OSS-120B only, all 830 questions per agent; filter original reasoning sentences before retrieval; no agent regeneration.",
+  "worker": "code/modal_filtering_context_v2.py",
+  "selected_agents": [
+    "qwen35-35b-a3b",
+    "ds4pro",
+    "kimi26",
+    "glm51"
+  ],
+  "questions_per_agent": 830,
+  "worker_sha256": "2d622982498f2534c79c89b17139326da8afabf9d374107be73c19eb7bc9eba5",
+  "cohort_id": "1b5eea3cdedcd0c10158",
+  "expected_searches": 80861,
+  "expected_question_agent_rows": 3320,
+  "expected_volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/2b00d12689ac2effdc69",
+  "expected_control_volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/aa478456e6a7c7f433a0",
+  "app_id": "ap-tN2Fi1T2rtloTZRTxJEnLu",
+  "app_url": "https://modal.com/apps/manikantadundi/main/ap-tN2Fi1T2rtloTZRTxJEnLu",
+  "volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/db34d4c4a00dbc85511d",
+  "searches_checked": 80861,
+  "question_agent_rows": 3320,
+  "actual_retained_sentence_fraction": 0.5008477059217399,
+  "experiment_group": 3
+}

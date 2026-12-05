@@ -1,0 +1,39 @@
+{
+  "status": "submitted",
+  "app_id": "ap-wrRfSlRcrq6yStso9jzdKk",
+  "function_call_id": "fc-01M93E8R6TZVV55653DES9E8R1",
+  "profile": "ir646-new",
+  "workspace": "manikantaganeni",
+  "detached": true,
+  "experiment": 3,
+  "variants": [
+    "bce",
+    "pairwise",
+    "hybrid"
+  ],
+  "keep_percent": 50,
+  "selected_agents": [
+    "qwen35-35b-a3b",
+    "ds4pro",
+    "kimi26",
+    "glm51"
+  ],
+  "questions_per_agent": 830,
+  "searches_per_filter": 80861,
+  "preserved_original_agents": [
+    "tongyi-dr",
+    "gpt-oss-120b-high"
+  ],
+  "runtime_directory": "/Users/dundimanikanta/sem2/IR_646/project/.runtime/context_v2_remaining_four50",
+  "volume": "ir646-agentir",
+  "evaluation_pipeline_report": "/agentir/filtering/10200950ca96b1ec4d6b/drivers/7036c46382252f761fff/context_v2_pipeline.json",
+  "extension_pipeline_report": "/agentir/filtering/10200950ca96b1ec4d6b/extensions/1b5eea3cdedcd0c10158/extension_pipeline.json",
+  "combined_results": "/agentir/experiment3_remaining4/1b5eea3cdedcd0c10158/family/all_agents",
+  "resume_history": [
+    {
+      "app_id": "ap-sdXE2DMMhoWVEJAX8GVq56",
+      "status": "failed_before_full_evaluation",
+      "reason": "Subset batching changed unfiltered control scores; corrected by fresh original-global-batch controls with unchanged validation."
+    }
+  ]
+}

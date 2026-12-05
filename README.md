@@ -1,139 +1,109 @@
-# IR646: reasoning-sentence filtering for retrieval
+# IR646: reasoning filtering for retrieval
 
-This project evaluates whether filtering an agent's reasoning improves retrieval with our
-DR-Synth fine-tuned Qwen3-Embedding-0.6B retriever on BrowseComp-Plus.
+We test whether removing reasoning sentences improves BrowseComp-Plus retrieval with
+our DR-Synth fine-tuned Qwen3-Embedding-0.6B retriever (Baseline 4).
 
-Start with the [completed experiment index](experiments/README.md) for code, configurations,
-results, and comparisons against Baseline 4.
+**Completed: nine full filtering evaluation settings using six filter checkpoints.**
+Each setting covers six agents, all 830 questions per agent, and 127,600 recorded
+searches. These are offline retrieval evaluations; agents' trajectories are replayed,
+and final-answer accuracy is not measured.
 
-For step-by-step execution, use the [instructor rerun guide](docs/INSTRUCTOR_RERUN.md).
+## Start here
 
-## Experiment groups
+| Task | Instructions |
+| --- | --- |
+| See every completed setting, result and code entry point | [Experiment index](experiments/README.md) |
+| Rerun original BCE or document-contrastive filtering | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
+| Train or evaluate the three context-aware filters | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
+| Train or use the Qwen-teacher DROP/STOP filter | [Full training and inference guide](docs/LOOKAHEAD_FILTER_TRAINING.md) |
+| Obtain weights and large input files | [Artifact delivery and placement](docs/ARTIFACTS.md) |
+| Train or use the Baseline 4 retriever | [Baseline 4 guide](README.txt) |
 
-| Experiment | Filter training | Completed evaluation |
-|---|---|---|
-| Original BCE settings | Original teacher-labelled BCE | Fixed 50% and cutoff 0.05; six agents |
-| Document-contrastive settings | Document-contrastive MiniLM | Fixed 50% and cutoff 0.05; six agents |
-| [3](experiments/experiment_3_context_filters/README.md) | Context BCE, pairwise, and hybrid | All three at 50%; Tongyi-DR and GPT-OSS, all 830 questions each |
+## Structure
 
-The legacy `01`–`04` folders identify individual evaluation settings from the earlier runs.
-
-## Execution entry points
-
-| Stage | Actual computation | Notebook role |
-|---|---|---|
-| Baseline 4 retriever training, corpus indexing, raw replay | Python modules launched by code/modal_agentir.py | Optional controller |
-| Original BCE classifier labeling | notebooks/IR_Final_Classifier_labeling.ipynb | Runs the labeling code |
-| Original BCE classifier training | notebooks/IR_FInal_Classifier_training.ipynb | Runs the training code |
-| Contrastive classifier training | notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb | Runs the training code |
-| Context classifier training (Experiment 3) | notebooks/IR_Final_Classifier_training_v2.ipynb | Runs training and records the supplied executed outputs |
-| Filtering evaluation on BrowseComp-Plus | code/modal_filtering.py, code/modal_filtering_contrastive.py, or code/modal_filtering_context_v2.py | Optional launcher and report viewer |
-| Experiment 3 submission | code/start_context_v2.py | Submits the detached pipeline and exits |
-
-The completed filtering evaluations can run from terminal commands. Classifier
-training runs in the corresponding Colab notebooks. The rerun guide connects their
-checkpoint outputs to the evaluation workers.
-
-## Project structure
-
-~~~text
-code/                         Shared baseline and filtering workers
-notebooks/                    Labeling, training, and evaluation notebooks
+```text
+code/                          Runnable Python launchers, workers and verification
+  filtering/                   Qwen-teacher policy, training and inference helpers
+notebooks/                     Original labeling and classifier-training notebooks
 experiments/
-  01_bce_fixed_50/             Original filter, highest-scoring half
-  02_bce_cutoff_0p05/          Original filter, cutoff 0.05
-  03_contrastive_fixed_50/      New filter, highest-scoring half
-  04_contrastive_cutoff_0p05/   New filter, cutoff 0.05
-  experiment_3_context_filters/ Context BCE/pairwise/hybrid, two agents at 50%
-  contrastive_training/        Executed training notebook and metrics
-  comparison_by_agent.csv     All settings and deltas against Baseline 4
-  comparison_mean.csv         Six-agent mean comparison
-results/                      Original Baseline 4 result CSVs
-model/                        Qwen adapter and classifier checkpoint locations
-data/                         Input-data location notes
-README.txt                    Detailed Baseline 4 reproduction instructions
-~~~
+  01_bce_fixed_50/              Original BCE, top half
+  02_bce_cutoff_0p05/           Original BCE, score cutoff
+  03_contrastive_fixed_50/      Document-contrastive filter, top half
+  04_contrastive_cutoff_0p05/   Document-contrastive filter, score cutoff
+  05_contrastive_cutoff_30pct/  Same checkpoint, cutoff retaining about 30% overall
+  experiment_3_context_filters/ Context BCE, pairwise and hybrid; all six agents
+  qwen_teacher_drop_stop/      Full Qwen-teacher training and learned STOP evaluation
+  contrastive_training/        Executed document-contrastive training record
+  comparison_by_agent.csv     All nine settings and Baseline 4
+  comparison_mean.csv         Six-agent means
+docs/                          Setup, rerun and artifact instructions
+model/                         Included Qwen adapter; supplied filter locations
+data/                          Supplied input locations; large files excluded from Git
+results/                       Original Baseline 4 result CSVs
+```
 
-Each numbered experiment uses the same layout:
+Experiment folders contain configurations, completion reports and result CSVs. Code
+shared between experiments stays in `code/`; historical workers are preserved where
+their exact version is needed. The Qwen-teacher manifest records its executed modules.
 
-~~~text
-experiment.json               Model, policy, encoding, dataset coverage
-run_report.json               Completed evaluation report
-control_report.json           Passing keep-everything control
-results/                      Summary, question-level metrics, baseline deltas
-source/                       Exact evaluation worker and controller snapshot
-README.md                     Method and file guide
-~~~
+## What executes the training and evaluation?
 
-## Completed results
+| Stage | Actual computation |
+| --- | --- |
+| Baseline 4 retriever training and replay | `code/modal_agentir.py` and `agentir_*.py` |
+| Original BCE labels and training | Labeling and BCE training notebooks in `notebooks/` |
+| Document-contrastive filter training | `notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb` |
+| Experiment 3 classifier training | `notebooks/IR_Final_Classifier_training_v2.ipynb` |
+| Earlier filtering evaluations | Matching `code/modal_filtering*.py` worker |
+| Qwen-teacher targets, student training and evaluation | `code/start_full_filter.py` launches `code/modal_full_lookahead_filter.py` |
 
-Both sentence-selection rules were evaluated with the original BCE classifier and the new
-document-contrastive classifier. Each run covered 127,600 recorded searches across six agents,
-with 830 questions per agent. Values below are percentages averaged across the six agents.
+The notebooks contain the earlier classifiers' training code. Evaluation runs in
+Python workers on Modal. The latest Qwen-teacher experiment also trains in Python;
+it does not execute a notebook. Detached launches continue after laptop disconnection.
+
+## Results
+
+Percentages averaged equally across the six agent summaries:
 
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
-| BCE filter: fixed 50% | 25.268 | 33.040 | 28.911 | 67.764 |
-| BCE filter: cutoff 0.05 | 25.466 | 33.284 | 29.210 | 67.546 |
-| Contrastive filter: fixed 50% | 24.080 | 31.608 | 27.500 | 67.704 |
-| Contrastive filter: cutoff 0.05 | 21.448 | 28.464 | 24.461 | 66.842 |
+| Original BCE: fixed 50% | 25.268 | 33.040 | 28.911 | 67.764 |
+| Original BCE: cutoff 0.05 | 25.466 | 33.284 | 29.210 | 67.546 |
+| Document-contrastive: fixed 50% | 24.080 | 31.608 | 27.500 | 67.704 |
+| Document-contrastive: cutoff 0.05 | 21.448 | 28.464 | 24.461 | 66.842 |
+| Document-contrastive: pooled 30% cutoff | 23.491 | 30.888 | 26.625 | 67.534 |
+| Context BCE: fixed 50% | 25.257 | 33.006 | 28.940 | 67.609 |
+| Context pairwise: fixed 50% | 25.010 | 32.727 | 28.696 | 67.733 |
+| Context hybrid: fixed 50% | 25.268 | 33.022 | 28.992 | 67.697 |
+| Qwen-teacher: learned DROP/STOP | 25.766 | 33.640 | 29.711 | 67.443 |
 
-The contrastive model's document-ranking gains did not transfer to improved sentence filtering
-under these rules. The [experiment index](experiments/README.md) includes retention measurements
-and interpretation. These are retrieval metrics, not answer-accuracy results.
+None improves the first three mean metrics over Baseline 4. The Qwen-teacher student
+retains 99.9758% of sentence units, so its results essentially match the baseline.
+See [the experiment index](experiments/README.md) for retention and validation limits.
 
-### Experiment 3: context-aware filters
+## Verify results and set up a rerun
 
-All three variants completed 46,739 searches and 1,660 question-agent rows for Tongyi-DR and
-GPT-OSS-120B. The table below averages only these two agents; compare within this table.
+Check all committed result bundles with the Python standard library, without Modal or a GPU:
 
-| Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
-|---|---:|---:|---:|---:|
-| Baseline 4: same two agents | 24.234 | 31.705 | 28.127 | 61.717 |
-| Context BCE, fixed 50% | 23.813 | 31.220 | 27.357 | 61.924 |
-| Pairwise, fixed 50% | 23.683 | 31.036 | 27.307 | 61.882 |
-| Hybrid, fixed 50% | 23.874 | 31.272 | 27.498 | 62.052 |
-
-The filters retained 50.085% of sentence units. The first three metrics decreased relative to
-Baseline 4; trajectory-union recall increased on average. See the
-[complete per-agent results and rerun instructions](experiments/experiment_3_context_filters/README.md).
-
-## Code and reproduction
-
-- [Baseline 4 training and model use](README.txt): pinned sources, Modal commands, and Qwen adapter loading.
-- [Original classifier labeling](notebooks/IR_Final_Classifier_labeling.ipynb) and
-  [BCE training](notebooks/IR_FInal_Classifier_training.ipynb): supplied Colab notebooks with their original Drive paths.
-- [Contrastive classifier training](notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb):
-  standalone Colab notebook with pilot/full modes.
-- [Executed contrastive training run](experiments/contrastive_training/IR_Final_Contrastive_Classifier_full_run.ipynb):
-  completed five-epoch run; selected checkpoint is epoch 1.
-- [Executed context-filter training notebook](notebooks/IR_Final_Classifier_training_v2.ipynb):
-  three separately trained context BCE, pairwise, and hybrid checkpoints.
-- [BCE filtering controller](notebooks/IR_Final_Filtering_evaluation.ipynb) and
-  [contrastive filtering controller](notebooks/IR_Final_Contrastive_Filtering_evaluation.ipynb):
-  inspection, baseline control, sample, full replay, and download.
-
-Filtering reuses the frozen Qwen retriever and document index. Sentence units keep their original
-order, and the current search query is preserved. The original classifier uses 256-token pairs
-with longest_first truncation; the contrastive classifier uses 512 tokens with only_second
-truncation. The contrastive experiment changes training inputs as well as the loss.
-
-In the local Modal launcher environment, install the filtering dependencies:
-
-~~~bash
-python -m pip install -r code/requirements-filtering.txt
-~~~
-
-Classifier checkpoints belong in [model/sentence_filter_l6/](model/sentence_filter_l6/README.txt)
-and [model/sentence_filter_contrastive_l6/](model/sentence_filter_contrastive_l6/README.txt).
-Experiment 3 uses [model/sentence_filter_context_v2/](model/sentence_filter_context_v2/README.md).
-Large classifier weights, raw datasets, local runtime reports, and Modal caches are excluded
-from Git. The saved Qwen LoRA adapter is included in model/final_adapter/.
-
-Validate the committed result bundles locally:
-
-~~~bash
+```bash
+git clone https://github.com/dundimanikanta/ir646-project.git
+cd ir646-project
 python3 code/verify_published_experiments.py
-python3 code/verify_context_v2_results.py
-~~~
+```
+
+For remote computation, use Python 3.11 and your own Modal account:
+
+```bash
+python3.11 -m venv .venv_modal
+source .venv_modal/bin/activate
+python -m pip install -r code/requirements-filtering.txt
+python -m modal setup
+```
+
+Then follow the matching guide above. Each guide states required files, checkpoint
+locations, launch commands, completion checks and result downloads. Large weights,
+datasets and indexes are delivered separately through the team's Drive; **a Drive link
+has not been added yet**. [ARTIFACTS.md](docs/ARTIFACTS.md) lists the prepared deliveries,
+their checksums and placement. The Qwen LoRA adapter is included in Git. The public
+pretrained Qwen base weights are downloaded at the pinned revision during setup.

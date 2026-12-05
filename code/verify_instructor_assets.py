@@ -11,11 +11,15 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--classifier", choices=("all", "bce", "contrastive"), default="all")
+    parser.add_argument("--classifier", choices=("all", "bce", "contrastive", "context", "drop-stop"),
+                        default="all")
     args = parser.parse_args()
     manifest = json.loads((ROOT / "docs/instructor_artifacts.json").read_text())
-    names = ("qwen_adapter", "bce", "contrastive") if args.classifier == "all" else (
-        "qwen_adapter", args.classifier)
+    families = {"bce": ("bce",), "contrastive": ("contrastive",),
+                "context": ("context_bce", "context_pairwise", "context_hybrid"),
+                "drop-stop": ("drop_stop",)}
+    names = tuple(manifest["model_artifacts"]) if args.classifier == "all" else (
+        "qwen_adapter", *families[args.classifier])
     problems = []
     for name in names:
         group = manifest["model_artifacts"][name]
@@ -26,7 +30,7 @@ def main():
                 problems.append("Missing: " + str(path.relative_to(ROOT)))
                 continue
             actual = hashlib.sha256(path.read_bytes()).hexdigest()
-            if actual != expected["sha256"]:
+            if actual != expected["sha256"] or path.stat().st_size != expected["bytes"]:
                 problems.append("Different checkpoint bytes: " + str(path.relative_to(ROOT)))
             digests[filename] = actual
         if "bundle_id" in group and len(digests) == len(group["files"]):
@@ -35,7 +39,7 @@ def main():
             if actual != group["bundle_id"]:
                 problems.append("Classifier bundle differs: " + name)
     if problems:
-        raise SystemExit("\n".join(problems) + "\nObtain the original checkpoint files described in docs/INSTRUCTOR_RERUN.md.")
+        raise SystemExit("\n".join(problems) + "\nObtain the original checkpoint files described in docs/ARTIFACTS.md.")
     print("PASS: supplied checkpoint bytes match the published artifact manifest.")
 
 

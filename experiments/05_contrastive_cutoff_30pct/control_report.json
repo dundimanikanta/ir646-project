@@ -1,0 +1,23 @@
+{
+  "run_id": "10200950ca96b1ec4d6b",
+  "adapter": "03e992bc5361f075b0279ec2466e2e7bff6fee052b28d3e8e1736ac537e4f733",
+  "index": "cd8ab5341a4f4c43390c",
+  "steps": "ba60b494b523f020e5f6a43b960d52ef7042efa237778622965fef76fe828e38",
+  "classifier_id": "2566c30fdb7aad807baa",
+  "worker_sha256": "b73d084bcf7f40c9d872be293376db60c2666ac278c2013c1e08ff811a558952",
+  "keep_percent": 100,
+  "mode": "sample",
+  "experiment_id": "c90c4a4370225b622310",
+  "status": "sample_complete",
+  "volume_results_dir": "/agentir/filtering/10200950ca96b1ec4d6b/results/c90c4a4370225b622310",
+  "searches_total": 127600,
+  "sample_searches": 448,
+  "searches_checked": 448,
+  "new_searches": 448,
+  "setup_seconds": 17.557269808999997,
+  "processing_seconds": 12.426678519000003,
+  "elapsed_seconds": 32.62418008,
+  "estimated_full_processing_minutes": 58.98973880299108,
+  "retention": null,
+  "control_verified": true
+}

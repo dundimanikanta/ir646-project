@@ -1,9 +1,12 @@
 # Reproduce the completed filtering experiments
 
-This guide covers the four completed experiments in [the experiment index](../experiments/README.md).
+This guide covers the five original-BCE and document-contrastive settings (`01`–`05`)
+in [the experiment index](../experiments/README.md).
 Use the original checkpoints supplied by the team through Google Drive to repeat their evaluation.
 Retraining the classifiers is a separate route described at the end of this guide.
-The later proposed classifier changes are not used in these four experiments.
+See [artifact delivery and placement](ARTIFACTS.md) for the required external files.
+For the three context-aware settings, use the [Experiment 3 guide](../experiments/experiment_3_context_filters/README.md).
+For the full Qwen-teacher experiment, use [LOOKAHEAD_FILTER_TRAINING.md](LOOKAHEAD_FILTER_TRAINING.md).
 
 ## Execution map
 
@@ -162,6 +165,7 @@ would give its relative imports and model paths the wrong location.
 | `02_bce_cutoff_0p05` | `modal_filtering.py` | `--keep-percent 100 --score-threshold 0.05` |
 | `03_contrastive_fixed_50` | `modal_filtering_contrastive.py` | `--keep-percent 50` |
 | `04_contrastive_cutoff_0p05` | `modal_filtering_contrastive.py` | `--keep-percent 100 --score-threshold 0.05` |
+| `05_contrastive_cutoff_30pct` | `modal_filtering_contrastive.py` | `--keep-percent 100 --score-threshold 0.00010229985472581486` |
 
 Set exactly one experiment configuration in the same shell. Example for experiment 1:
 
@@ -179,7 +183,7 @@ WORKER="modal_filtering.py"
 POLICY=(--keep-percent 100 --score-threshold 0.05)
 ```
 
-For experiments 3 or 4 use `WORKER="modal_filtering_contrastive.py"`, the corresponding
+For settings 03, 04 or 05 use `WORKER="modal_filtering_contrastive.py"`, the corresponding
 folder name from the table, and its policy array. These arrays work in Bash and Zsh.
 Then restore and inspect the selected worker:
 
