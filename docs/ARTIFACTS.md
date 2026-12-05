@@ -6,12 +6,12 @@ Filter checkpoints, raw data, corpus indexes, full search caches and ZIP deliver
 kept outside Git. They are required for model inference or recomputation, not for checking
 the published result CSVs.
 
-**Drive link: pending team upload.** All four deliveries below have been prepared locally
-in the repository's ignored `exports/` folder. Upload these files to the team's Drive
+**Drive link: pending team upload.** The three classifier ZIPs and the separate Qwen artifact folder below are prepared locally
+in the repository's ignored `exports/` folder. Upload these artifacts to the team's Drive
 folder, then add the shared folder URL here and to `download_url` entries in
 [instructor_artifacts.json](instructor_artifacts.json). Until that link is added, request
-the named archive from the team. No original Modal account access is needed to rerun the
-latest full experiment when its archive is supplied.
+the required artifacts from the team. No original Modal account access is needed to rerun the
+latest full experiment when its input data is supplied.
 
 ## Files to upload
 
@@ -20,14 +20,19 @@ latest full experiment when its archive is supplied.
 | `IR646_Original_BCE_Filter.zip` | 83.5 MB | Original BCE checkpoint |
 | `IR646_Document_Contrastive_Filter.zip` | 84.1 MB | Document-contrastive checkpoint |
 | `IR646_Experiment3_Context_Filters.zip` | 250.6 MB | Three context checkpoints: BCE, pairwise, hybrid |
-| `IR646_Qwen_Teacher_Full_Run.zip` | 821.4 MB | Latest full experiment: student, Qwen adapter, teacher targets, complete inputs and detailed outputs |
+| `qwen_teacher/model/minilm_drop_stop/` | 96.0 MB | Complete trained student for inference |
+| `qwen_teacher/data/baseline_inputs.zip` | 660.2 MB | Inputs for complete target generation, training and evaluation |
+| `qwen_teacher/data/teacher_targets/` | About 62 MB | Optional cached targets for student-only training |
 
-The latest full-run ZIP includes the complete trained MiniLM encoder, learned heads,
-tokenizer and configuration, plus our fine-tuned Qwen adapter. It does **not** include
-the full public pretrained Qwen base weights. Modal setup downloads
-`Qwen/Qwen3-Embedding-0.6B` at revision
-`97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3`, then applies the adapter.
-The trained MiniLM filter can load directly without downloading its base model.
+All Qwen-teacher training and evaluation code is in GitHub. Its Drive delivery
+contains only weights and data, prepared locally under `exports/qwen_teacher/`.
+The Qwen fine-tuned adapter is already in Git and also preserved in the input archive.
+Public Qwen base weights are downloaded at pinned revision
+`97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3` during Modal setup.
+
+The previously prepared `IR646_Qwen_Teacher_Full_Run.zip` remains available locally
+as an optional historical sharing package. It is not required for a GitHub rerun
+and does not need to be uploaded to Drive.
 
 SHA256 checksums of the prepared deliveries:
 
@@ -71,36 +76,34 @@ uses the same prepared baseline.
 
 ## Place the latest Qwen-teacher artifacts
 
-Extract the full-run ZIP outside the checkout and verify its supplied manifest:
-
-```bash
-unzip /path/to/IR646_Qwen_Teacher_Full_Run.zip -d /path/to/shared-artifacts
-python3 /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/verify_package.py
-```
-
-From the repository root, copy only what your chosen task needs:
+Download only the required files from `qwen_teacher/` on Drive, preserving the
+folder layout. From the repository root:
 
 ```bash
 # Inference with the saved filter:
 mkdir -p model/minilm_drop_stop
-cp -R /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/model/minilm_drop_stop/. model/minilm_drop_stop/
+cp -R /path/to/shared-artifacts/qwen_teacher/model/minilm_drop_stop/. model/minilm_drop_stop/
 python3 code/verify_instructor_assets.py --classifier drop-stop
 
-# Complete training plus BrowseComp evaluation:
-cp /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/data/baseline_inputs.zip data/baseline_inputs.zip
+# Complete target generation, training and BrowseComp evaluation:
+cp /path/to/shared-artifacts/qwen_teacher/data/baseline_inputs.zip data/baseline_inputs.zip
+
+# Optional: train only MiniLM from cached teacher targets:
+mkdir -p data/qwen_teacher_targets
+cp /path/to/shared-artifacts/qwen_teacher/data/teacher_targets/*_states.jsonl data/qwen_teacher_targets/
 ```
 
 The 660.2 MB inner input archive contains raw DR-Synth, the frozen retriever adapter,
 teacher pool and vectors, BrowseComp replay inputs and judgments, the complete document
 index and the saved Baseline 4 predictions. Its SHA256 is
 `2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd`.
-It does not need to be uploaded to Drive separately because the full-run ZIP contains it.
-The latest cached student targets are in the outer `data/teacher_targets/` directory.
+Upload this input archive directly; the current launcher verifies and reads this format.
+The latest cached student targets are supplied separately in `data/teacher_targets/`.
 Use those for student-only retraining, not older state files inside the inner archive.
 
 Follow [the full training and inference guide](LOOKAHEAD_FILTER_TRAINING.md) for setup,
 workspace selection, launches and result downloads. The GitHub code performs the actual
-computation; the external archive supplies its large inputs and saved checkpoints.
+computation; the external Drive files supply its large inputs and saved checkpoints.
 
 Public source data and model revisions are pinned by the code. Fresh training can produce
 different weights; use the supplied hash-verified checkpoints to evaluate the published

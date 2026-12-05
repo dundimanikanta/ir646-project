@@ -15,11 +15,11 @@ tokenizer/
   vocab.txt
 ```
 
-The complete checkpoint is in the team's `IR646_Qwen_Teacher_Full_Run.zip`, under
-`model/minilm_drop_stop/`. Large weights are distributed separately from GitHub;
+The complete checkpoint is supplied in the team's Drive folder under
+`qwen_teacher/model/minilm_drop_stop/`. Large weights are distributed separately from GitHub;
 the team Drive sharing link is pending. See the
 [setup, inference, and training guide](../../docs/LOOKAHEAD_FILTER_TRAINING.md)
-for archive verification, installation, and exact commands.
+for checkpoint verification, installation, and exact commands.
 
 This is the `minilm_context_single_pair_stop_v1` checkpoint from full run
 `e9b15d1c0f75fb700129`, selected at epoch two. It contains the MiniLM encoder,

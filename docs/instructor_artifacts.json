@@ -225,7 +225,26 @@
       "bytes": 821443643,
       "sha256": "5fdfbe3c6fd0959ce068c57235169e2b79929ae47a24a579a351fa4d96be2f86",
       "placement": "Extract outside the repository, then follow docs/LOOKAHEAD_FILTER_TRAINING.md.",
-      "download_url": null
+      "download_url": null,
+      "required": false,
+      "purpose": "Optional historical full-project package; use GitHub code and separate qwen_teacher/ Drive files for reruns."
     }
-  ]
+  ],
+  "qwen_teacher_drive_directory": {
+    "directory": "qwen_teacher",
+    "download_url": null,
+    "files": {
+      "model/minilm_drop_stop/": "Trained student; per-file hashes in model_artifacts.drop_stop",
+      "data/baseline_inputs.zip": {
+        "bytes": 660190761,
+        "sha256": "2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd"
+      },
+      "data/teacher_targets/train_states.jsonl": {
+        "sha256": "bbe44100b3be368aae177d17ed3f0e38aed736b037223dbb9b5e545f2065d578"
+      },
+      "data/teacher_targets/dev_states.jsonl": {
+        "sha256": "8058b9ef4a9c1e0764fec5882e10dfbafd9a1eee8137801d869305d1ed088641"
+      }
+    }
+  }
 }

@@ -21,46 +21,37 @@ Modal image but is not executed by this experiment.
 
 ## Required data and weights
 
-GitHub contains code and compact results. Large artifacts are supplied separately
-in the team's **`IR646_Qwen_Teacher_Full_Run.zip`** archive. The team Drive sharing
-link is pending; obtain the archive from the team before training or loading the
-saved model. Cloning GitHub alone does not supply the data or checkpoints.
+All training and evaluation code is in GitHub. Obtain only the required large
+artifacts from the team's Drive folder; the Drive link is pending. The full-project
+`IR646_Qwen_Teacher_Full_Run.zip` is an optional historical delivery, not a prerequisite.
+See [artifact delivery and placement](ARTIFACTS.md).
 
-Archive size: 821,443,643 bytes. SHA256:
+The prepared `qwen_teacher/` Drive folder has this layout:
 
 ```text
-5fdfbe3c6fd0959ce068c57235169e2b79929ae47a24a579a351fa4d96be2f86
+qwen_teacher/
+  model/minilm_drop_stop/              Saved student for inference
+  data/baseline_inputs.zip             Inputs for complete training and evaluation
+  data/teacher_targets/
+    train_states.jsonl                Optional cached targets for student-only training
+    dev_states.jsonl
 ```
 
-Verify and extract it outside the cloned repository:
+Download this folder to `/path/to/shared-artifacts/qwen_teacher`, or download only
+the files needed for your task. The saved filter is not needed when training from
+scratch. Cached targets are not needed when regenerating targets with Qwen.
+Exact checkpoint hashes are in [instructor_artifacts.json](instructor_artifacts.json).
+No original Modal account access is required when the input archive is supplied.
 
-```bash
-shasum -a 256 /path/to/IR646_Qwen_Teacher_Full_Run.zip
-unzip /path/to/IR646_Qwen_Teacher_Full_Run.zip -d /path/to/shared-artifacts
-cd /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run
-python3 verify_package.py
-```
-
-The verifier checks hashes, source identities, teacher-target counts, and full
-evaluation coverage without starting cloud compute. Use these extracted files:
-
-| Artifact | Needed for |
-| --- | --- |
-| `data/baseline_inputs.zip` | Complete target generation, training, and BrowseComp evaluation |
-| `data/teacher_targets/train_states.jsonl` and `dev_states.jsonl` | Retrain MiniLM from cached targets |
-| `model/minilm_drop_stop/` | Load the already-trained student |
-| `model/qwen_baseline4_adapter/` | Frozen Qwen adapter; also inside `baseline_inputs.zip` |
-| `results/full_run/` | Full archived predictions, selections, metrics, and training reports |
-
-The inner `baseline_inputs.zip` is 660,190,761 bytes, with SHA256
+The `baseline_inputs.zip` input archive is 660,190,761 bytes, with SHA256
 `2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd`.
 It contains raw DR-Synth, the 4,096-document teacher pool and vectors, cached
 group vectors, the Qwen adapter, all BrowseComp replay inputs and judgments,
 the 100,195-document index, and Baseline 4 predictions. It preserves some older
-training-state files: for student-only retraining, use the **outer
-`data/teacher_targets/`** files instead.
+training-state files: for student-only retraining, use the supplied
+`data/teacher_targets/` files instead.
 
-Public pretrained Qwen base weights are not duplicated in the ZIP. Cloud setup
+Public pretrained Qwen base weights are downloaded separately. Cloud setup
 downloads them at the pinned revision. The saved MiniLM student includes its
 encoder and tokenizer and can load without a base-model download.
 
@@ -74,7 +65,7 @@ cd ir646-project
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r code/requirements-filtering.txt
-cp /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/data/baseline_inputs.zip data/baseline_inputs.zip
+cp /path/to/shared-artifacts/qwen_teacher/data/baseline_inputs.zip data/baseline_inputs.zip
 ```
 
 This installs the launcher and sentence splitter. The Modal image installs its
@@ -151,7 +142,7 @@ Install student dependencies and copy its complete checkpoint:
 
 ```bash
 python -m pip install -r code/requirements-student.txt
-cp -R /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/model/minilm_drop_stop/. model/minilm_drop_stop/
+cp -R /path/to/shared-artifacts/qwen_teacher/model/minilm_drop_stop/. model/minilm_drop_stop/
 ```
 
 From the repository root:
@@ -183,7 +174,7 @@ pinned MiniLM initialization. With student dependencies installed:
 
 ```bash
 mkdir -p data/qwen_teacher_targets
-cp /path/to/shared-artifacts/IR646_Qwen_Teacher_Full_Run/data/teacher_targets/*_states.jsonl data/qwen_teacher_targets/
+cp /path/to/shared-artifacts/qwen_teacher/data/teacher_targets/*_states.jsonl data/qwen_teacher_targets/
 PYTHONPATH=code python - <<'PY'
 import json
 from pathlib import Path
