@@ -4,8 +4,9 @@ Training/evaluation code, notebooks, configurations and compact result CSVs are 
 The fine-tuned Qwen LoRA adapter is included in `model/final_adapter/`.
 Large filter checkpoints and prepared data are supplied separately through the
 [team Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO).
-Four smaller ZIPs are uploaded and their sizes verified. The Experiment 3 and baseline
-input ZIPs await manual uploads. Consult `drive_upload_status` and each file's
+All six ZIPs are uploaded; names and file sizes match the local originals.
+Check the published SHA256 values after downloading to verify file contents.
+Consult `drive_upload_status` and each file's
 `download_url` in [instructor_artifacts.json](instructor_artifacts.json).
 
 The local delivery folder is `exports/drive_upload/`. It contains these six complete
@@ -15,10 +16,10 @@ ZIPs and checksums. No splitting or reassembly is required.
 | --- | ---: | --- |
 | [IR646_Original_BCE_Filter.zip](https://drive.google.com/file/d/1uXXuTsn1iSZpZEL-3vyWgEsXDqifGkZT/view?usp=drivesdk) | 83.5 MB | Original BCE checkpoint |
 | [IR646_Document_Contrastive_Filter.zip](https://drive.google.com/file/d/1KtVyuFGw3NaejujnXWn0MZHkDs2HO3eR/view?usp=drivesdk) | 84.1 MB | Document-contrastive checkpoint |
-| `IR646_Experiment3_Context_Filters.zip` | 250.6 MB | Three context checkpoints: BCE, pairwise, hybrid |
+| [IR646_Experiment3_Context_Filters.zip](https://drive.google.com/file/d/19cFkguJKljTsinkQeoxhcEow5KJrWAtu/view?usp=drivesdk) | 250.6 MB | Three context checkpoints: BCE, pairwise, hybrid |
 | [IR646_Qwen_Teacher_Filter.zip](https://drive.google.com/file/d/1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn/view?usp=drivesdk) | 87.5 MB | Complete trained DROP/STOP student |
 | [IR646_Qwen_Teacher_Targets.zip](https://drive.google.com/file/d/1Wume2hwEKpyAyAqiJoNVlWm3ovHWyWar/view?usp=drivesdk) | 13.1 MB | Optional cached teacher targets for student-only training |
-| `baseline_inputs.zip` | 660.2 MB | Inputs for full target generation, training and evaluation |
+| [baseline_inputs.zip](https://drive.google.com/file/d/1RRCV5XRvy59QrldvK5FPQ5hxczHTTmgh/view?usp=drivesdk) | 660.2 MB | Inputs for full target generation, training and evaluation |
 
 The first three ZIPs support the earlier filtering settings. The final three support
 the Qwen-teacher experiment. For saved-student inference, only the filter ZIP is needed.

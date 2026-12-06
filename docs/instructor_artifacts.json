@@ -97,7 +97,7 @@
         }
       },
       "bundle_id": "bba85515da87249e507b",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/19cFkguJKljTsinkQeoxhcEow5KJrWAtu/view?usp=drivesdk"
     },
     "context_pairwise": {
       "directory": "model/sentence_filter_context_v2/pairwise",
@@ -125,7 +125,7 @@
         }
       },
       "bundle_id": "35624909bfe88bb5a9e9",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/19cFkguJKljTsinkQeoxhcEow5KJrWAtu/view?usp=drivesdk"
     },
     "context_hybrid": {
       "directory": "model/sentence_filter_context_v2/hybrid",
@@ -153,7 +153,7 @@
         }
       },
       "bundle_id": "c3cd045e57920f850b30",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/19cFkguJKljTsinkQeoxhcEow5KJrWAtu/view?usp=drivesdk"
     },
     "drop_stop": {
       "directory": "model/minilm_drop_stop",
@@ -195,7 +195,7 @@
       "download_url": "https://drive.google.com/file/d/1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn/view?usp=drivesdk"
     }
   },
-  "classifier_distribution": "Four smaller archives uploaded and file sizes verified. Experiment3 and baseline input archives await manual uploads; see docs/ARTIFACTS.md.",
+  "classifier_distribution": "All six ZIPs are available in the team Drive folder; names and file sizes verified. Check the published SHA256 values after downloading. See docs/ARTIFACTS.md.",
   "modal_volume": "ir646-agentir",
   "modal_assets_in_git": false,
   "external_deliveries": [
@@ -219,8 +219,9 @@
       "filename": "IR646_Experiment3_Context_Filters.zip",
       "bytes": 250621433,
       "sha256": "01841bf1ae7da33d01414d7220822d54119cd424ce989747134d59c05eae907c",
-      "download_url": null,
-      "upload_status": "manual_upload_pending"
+      "download_url": "https://drive.google.com/file/d/19cFkguJKljTsinkQeoxhcEow5KJrWAtu/view?usp=drivesdk",
+      "upload_status": "uploaded_size_verified",
+      "drive_file_id": "19cFkguJKljTsinkQeoxhcEow5KJrWAtu"
     },
     {
       "filename": "IR646_Qwen_Teacher_Filter.zip",
@@ -242,10 +243,11 @@
       "filename": "baseline_inputs.zip",
       "bytes": 660190761,
       "sha256": "2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd",
-      "download_url": null,
-      "upload_status": "manual_upload_pending"
+      "download_url": "https://drive.google.com/file/d/1RRCV5XRvy59QrldvK5FPQ5hxczHTTmgh/view?usp=drivesdk",
+      "upload_status": "uploaded_size_verified",
+      "drive_file_id": "1RRCV5XRvy59QrldvK5FPQ5hxczHTTmgh"
     }
   ],
   "drive_folder_url": "https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO",
-  "drive_upload_status": "four_smaller_archives_uploaded; two_large_manual_uploads_pending"
+  "drive_upload_status": "all_six_archives_uploaded_size_verified"
 }
