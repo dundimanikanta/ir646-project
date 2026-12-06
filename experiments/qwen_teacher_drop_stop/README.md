@@ -43,7 +43,7 @@ The principal modules are [teacher actions](../../code/filtering/lookahead_teach
 [the full pipeline](../../code/modal_full_lookahead_filter.py).
 
 The training and evaluation code is committed in GitHub. Drive supplies only the
-required large weights and data under `qwen_teacher/`; see [the artifact list](../../docs/ARTIFACTS.md).
+required large weights and data as separate ZIPs; see [the artifact list](../../docs/ARTIFACTS.md).
 The full-project ZIP remains an optional historical package. Public Qwen base weights
 are downloaded at a pinned revision. For saved-student inference, only the checkpoint
 in [the model README](../../model/minilm_drop_stop/README.md) is required.

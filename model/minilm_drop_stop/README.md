@@ -15,9 +15,9 @@ tokenizer/
   vocab.txt
 ```
 
-The complete checkpoint is supplied in the team's Drive folder under
-`qwen_teacher/model/minilm_drop_stop/`. Large weights are distributed separately from GitHub;
-the [team Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO) is available, with artifact uploads pending. See the
+The complete checkpoint is supplied as `IR646_Qwen_Teacher_Filter.zip` in the
+team's Drive folder. Extract it at the repository root to populate this directory. Large weights are distributed separately from GitHub;
+the [team Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO) contains the [uploaded filter ZIP](https://drive.google.com/file/d/1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn/view?usp=drivesdk). See the
 [setup, inference, and training guide](../../docs/LOOKAHEAD_FILTER_TRAINING.md)
 for checkpoint verification, installation, and exact commands.
 

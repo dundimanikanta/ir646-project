@@ -22,26 +22,23 @@ Modal image but is not executed by this experiment.
 ## Required data and weights
 
 All training and evaluation code is in GitHub. Obtain only the required large
-artifacts from the [team's Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO); uploads are pending. The full-project
+artifacts from the [team's Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO); the student and target ZIPs are uploaded; the baseline input archive awaits manual upload. The full-project
 `IR646_Qwen_Teacher_Full_Run.zip` is an optional historical delivery, not a prerequisite.
 See [artifact delivery and placement](ARTIFACTS.md).
 
-The prepared `qwen_teacher/` Drive folder has this layout:
+Download only the ZIPs required for your task:
 
-```text
-qwen_teacher/
-  model/minilm_drop_stop/              Saved student for inference
-  data/baseline_inputs.zip             Inputs for complete training and evaluation
-  data/teacher_targets/
-    train_states.jsonl                Optional cached targets for student-only training
-    dev_states.jsonl
-```
+| ZIP | Needed for |
+| --- | --- |
+| `IR646_Qwen_Teacher_Filter.zip` | Saved-student inference; extract at the repository root |
+| `IR646_Qwen_Teacher_Targets.zip` | Optional student-only training; extract at the repository root |
+| `baseline_inputs.zip` | Complete target generation, training and evaluation; copy unchanged into `data/` |
 
-Download this folder to `/path/to/shared-artifacts/qwen_teacher`, or download only
-the files needed for your task. The saved filter is not needed when training from
-scratch. Cached targets are not needed when regenerating targets with Qwen.
-Exact checkpoint hashes are in [instructor_artifacts.json](instructor_artifacts.json).
-No original Modal account access is required when the input archive is supplied.
+The saved student is not needed for training from scratch, and cached targets are
+not needed when regenerating targets with Qwen. Exact file sizes and checksums
+are in [instructor_artifacts.json](instructor_artifacts.json). No splitting or
+reassembly is required. No original Modal account access is needed when inputs
+are supplied.
 
 The `baseline_inputs.zip` input archive is 660,190,761 bytes, with SHA256
 `2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd`.
@@ -65,7 +62,7 @@ cd ir646-project
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r code/requirements-filtering.txt
-cp /path/to/shared-artifacts/qwen_teacher/data/baseline_inputs.zip data/baseline_inputs.zip
+cp /path/to/downloads/baseline_inputs.zip data/baseline_inputs.zip
 ```
 
 This installs the launcher and sentence splitter. The Modal image installs its
@@ -138,11 +135,11 @@ Outputs include teacher states, `student/best_model/`, training history, and
 
 ## Use the saved student locally
 
-Install student dependencies and copy its complete checkpoint:
+Install student dependencies and extract its complete checkpoint:
 
 ```bash
 python -m pip install -r code/requirements-student.txt
-cp -R /path/to/shared-artifacts/qwen_teacher/model/minilm_drop_stop/. model/minilm_drop_stop/
+unzip /path/to/downloads/IR646_Qwen_Teacher_Filter.zip
 ```
 
 From the repository root:
@@ -173,8 +170,7 @@ This skips Qwen target generation. It requires a CUDA GPU and internet for the
 pinned MiniLM initialization. With student dependencies installed:
 
 ```bash
-mkdir -p data/qwen_teacher_targets
-cp /path/to/shared-artifacts/qwen_teacher/data/teacher_targets/*_states.jsonl data/qwen_teacher_targets/
+unzip /path/to/downloads/IR646_Qwen_Teacher_Targets.zip
 PYTHONPATH=code python - <<'PY'
 import json
 from pathlib import Path
@@ -184,7 +180,7 @@ def rows(path):
     with path.open() as handle:
         return [json.loads(line) for line in handle if line.strip()]
 
-data = Path("data/qwen_teacher_targets")
+data = Path("data/teacher_targets")
 train_lookahead_student(
     rows(data / "train_states.jsonl"), rows(data / "dev_states.jsonl"),
     "model/retrained_minilm_drop_stop",

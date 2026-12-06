@@ -37,7 +37,7 @@
         }
       },
       "bundle_id": "2b06d626fbb29f14d6b9",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/1uXXuTsn1iSZpZEL-3vyWgEsXDqifGkZT/view?usp=drivesdk"
     },
     "contrastive": {
       "directory": "model/sentence_filter_contrastive_l6",
@@ -69,7 +69,7 @@
         }
       },
       "bundle_id": "2566c30fdb7aad807baa",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/1KtVyuFGw3NaejujnXWn0MZHkDs2HO3eR/view?usp=drivesdk"
     },
     "context_bce": {
       "directory": "model/sentence_filter_context_v2/bce",
@@ -192,10 +192,10 @@
           "bytes": 231508
         }
       },
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn/view?usp=drivesdk"
     }
   },
-  "classifier_distribution": "Team Drive folder supplied; artifact uploads pending. See docs/ARTIFACTS.md.",
+  "classifier_distribution": "Four smaller archives uploaded and file sizes verified. Experiment3 and baseline input archives await manual uploads; see docs/ARTIFACTS.md.",
   "modal_volume": "ir646-agentir",
   "modal_assets_in_git": false,
   "external_deliveries": [
@@ -203,50 +203,49 @@
       "filename": "IR646_Original_BCE_Filter.zip",
       "bytes": 83540557,
       "sha256": "075eadbc0a1751a3d7265343c7d295857a06e06270ae1eb285473cad02e9eadf",
-      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/1uXXuTsn1iSZpZEL-3vyWgEsXDqifGkZT/view?usp=drivesdk",
+      "drive_file_id": "1uXXuTsn1iSZpZEL-3vyWgEsXDqifGkZT",
+      "upload_status": "uploaded_size_verified"
     },
     {
       "filename": "IR646_Document_Contrastive_Filter.zip",
       "bytes": 84092057,
       "sha256": "75ba5a58b908756d7df5e4bf50ce3276ab003c69fb2798f90f2f9cb4acaa2525",
-      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
-      "download_url": null
+      "download_url": "https://drive.google.com/file/d/1KtVyuFGw3NaejujnXWn0MZHkDs2HO3eR/view?usp=drivesdk",
+      "drive_file_id": "1KtVyuFGw3NaejujnXWn0MZHkDs2HO3eR",
+      "upload_status": "uploaded_size_verified"
     },
     {
       "filename": "IR646_Experiment3_Context_Filters.zip",
       "bytes": 250621433,
       "sha256": "01841bf1ae7da33d01414d7220822d54119cd424ce989747134d59c05eae907c",
-      "placement": "Extract at repository root; the ZIP preserves model/ paths.",
-      "download_url": null
+      "download_url": null,
+      "upload_status": "manual_upload_pending"
     },
     {
-      "filename": "IR646_Qwen_Teacher_Full_Run.zip",
-      "bytes": 821443643,
-      "sha256": "5fdfbe3c6fd0959ce068c57235169e2b79929ae47a24a579a351fa4d96be2f86",
-      "placement": "Extract outside the repository, then follow docs/LOOKAHEAD_FILTER_TRAINING.md.",
+      "filename": "IR646_Qwen_Teacher_Filter.zip",
+      "bytes": 87483359,
+      "sha256": "b46778025263d148783dd15d3ea8de19c37013bbca9a13927765f604137ae25d",
+      "download_url": "https://drive.google.com/file/d/1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn/view?usp=drivesdk",
+      "drive_file_id": "1fyGLAdK5xhNyH-MVVikEW4ANHtix7sTn",
+      "upload_status": "uploaded_size_verified"
+    },
+    {
+      "filename": "IR646_Qwen_Teacher_Targets.zip",
+      "bytes": 13100866,
+      "sha256": "c4fd02cee78871cd30990a28564b32ec0bd5ee782fc05cb8c86526be6bcba3d3",
+      "download_url": "https://drive.google.com/file/d/1Wume2hwEKpyAyAqiJoNVlWm3ovHWyWar/view?usp=drivesdk",
+      "drive_file_id": "1Wume2hwEKpyAyAqiJoNVlWm3ovHWyWar",
+      "upload_status": "uploaded_size_verified"
+    },
+    {
+      "filename": "baseline_inputs.zip",
+      "bytes": 660190761,
+      "sha256": "2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd",
       "download_url": null,
-      "required": false,
-      "purpose": "Optional historical full-project package; use GitHub code and separate qwen_teacher/ Drive files for reruns."
+      "upload_status": "manual_upload_pending"
     }
   ],
-  "qwen_teacher_drive_directory": {
-    "directory": "qwen_teacher",
-    "download_url": null,
-    "files": {
-      "model/minilm_drop_stop/": "Trained student; per-file hashes in model_artifacts.drop_stop",
-      "data/baseline_inputs.zip": {
-        "bytes": 660190761,
-        "sha256": "2701fd4ae373e229163ae533d71b65da4412ea1ba1871f6c45b0bbf838fb23dd"
-      },
-      "data/teacher_targets/train_states.jsonl": {
-        "sha256": "bbe44100b3be368aae177d17ed3f0e38aed736b037223dbb9b5e545f2065d578"
-      },
-      "data/teacher_targets/dev_states.jsonl": {
-        "sha256": "8058b9ef4a9c1e0764fec5882e10dfbafd9a1eee8137801d869305d1ed088641"
-      }
-    }
-  },
   "drive_folder_url": "https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO",
-  "drive_upload_status": "pending"
+  "drive_upload_status": "four_smaller_archives_uploaded; two_large_manual_uploads_pending"
 }
