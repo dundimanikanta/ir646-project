@@ -49,7 +49,7 @@ python -m modal setup
 
 Local launchers need Modal and the pinned sentence splitter; model inference runs remotely.
 Modal builds the CUDA image from the repository. Benchmarking, encoding, and replay allocate
-paid cloud resources; see the existing budget gates in [README.txt](../README.txt).
+paid cloud resources; see the existing budget gates in the [Baseline 4 guide](BASELINE4.txt).
 
 ## 2. Place the original checkpoint files in the checkout
 
@@ -150,7 +150,7 @@ python -m modal run --detach code/modal_agentir.py \
 
 Repeat replay on `paused_at_time_limit` until `complete`. Preparation fetches the corpus
 and trajectories as needed. Do not launch filtering while the baseline is incomplete.
-To retrain Qwen instead, follow [README.txt](../README.txt); that produces a newly trained
+To retrain Qwen instead, follow the [Baseline 4 guide](BASELINE4.txt); that produces a newly trained
 checkpoint and is distinct from evaluating the published adapter.
 
 ## 4. Select one experiment and restore its exact worker

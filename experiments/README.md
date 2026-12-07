@@ -17,6 +17,12 @@ Baseline 4 is the additional unfiltered reference. Pilot and diagnostic runs are
 | [Experiment 3: hybrid](experiment_3_context_filters/all_agents/hybrid/results/) | Context hybrid | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
 | [Qwen-teacher](qwen_teacher_drop_stop/) | MiniLM DROP/DROP_PAIR/STOP | Learned deletion and STOP actions | [Full training and inference guide](../docs/LOOKAHEAD_FILTER_TRAINING.md) |
 
+**Folder names at a glance:** `01_`–`05_` are the five settings of the original BCE and
+document-contrastive filters. `experiment_3_context_filters/` holds three settings (context
+BCE, pairwise, hybrid). `qwen_teacher_drop_stop/` holds the ninth. `contrastive_training/`
+is a training record, not an evaluation setting. The names are kept as-is because result
+manifests and scripts refer to these paths.
+
 The `01`–`05` names identify individual settings, rather than five separate training runs.
 Experiment 3 preserves the original two-agent cohort and its disjoint four-agent extension;
 `all_agents/` combines them. Original question rows are unchanged by merging.
