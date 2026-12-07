@@ -325,7 +325,7 @@ not for retriever training or model selection.
 
   code/browsecomp_dr_synth_trained_qwen06_replay.ipynb
       Original Modal controller notebook. Open with code/ as the working
-      directory. Its saved progress notes are historical; follow this README
+      directory. Its saved progress notes are historical; follow this guide
       for the completed baseline and explicit BF16 commands. Launch switches
       are off by default, and it has no saved remote-training outputs.
   code/modal_agentir.py

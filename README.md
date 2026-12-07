@@ -8,16 +8,57 @@ Each setting covers six agents, all 830 questions per agent, and 127,600 recorde
 searches. These are offline retrieval evaluations; agents' trajectories are replayed,
 and final-answer accuracy is not measured.
 
+## For graders: review in three steps
+
+1. **Read the results** in the [table below](#results). The short answer: no filter
+   improves the first three mean metrics over Baseline 4.
+2. **Verify the committed numbers** in a few seconds. This needs only Python 3, with no
+   GPU, Modal account or downloads:
+
+   ```bash
+   python3 code/verify_published_experiments.py
+   ```
+
+   It recomputes every setting's averages, baseline deltas and combined tables from the
+   committed per-question CSVs, and checks the links in this README and the experiment guides.
+3. **Inspect any setting** through the [experiment index](experiments/README.md), which
+   links each result folder to the code and instructions that produced it. A guide to the
+   scripts in `code/` is in [code/README.md](code/README.md).
+
+Rerunning the GPU experiments is optional; see [Rerun the experiments](#rerun-the-experiments).
+
+## Results
+
+Percentages averaged equally across the six agent summaries:
+
+| Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
+| Original BCE: fixed 50% | 25.268 | 33.040 | 28.911 | 67.764 |
+| Original BCE: cutoff 0.05 | 25.466 | 33.284 | 29.210 | 67.546 |
+| Document-contrastive: fixed 50% | 24.080 | 31.608 | 27.500 | 67.704 |
+| Document-contrastive: cutoff 0.05 | 21.448 | 28.464 | 24.461 | 66.842 |
+| Document-contrastive: pooled 30% cutoff | 23.491 | 30.888 | 26.625 | 67.534 |
+| Context BCE: fixed 50% | 25.257 | 33.006 | 28.940 | 67.609 |
+| Context pairwise: fixed 50% | 25.010 | 32.727 | 28.696 | 67.733 |
+| Context hybrid: fixed 50% | 25.268 | 33.022 | 28.992 | 67.697 |
+| Qwen-teacher: learned DROP/STOP | 25.766 | 33.640 | 29.711 | 67.443 |
+
+None improves the first three mean metrics over Baseline 4. The Qwen-teacher student
+retains 99.9758% of sentence units, so its results essentially match the baseline.
+See [the experiment index](experiments/README.md) for retention and validation limits.
+
 ## Start here
 
 | Task | Instructions |
 | --- | --- |
 | See every completed setting, result and code entry point | [Experiment index](experiments/README.md) |
+| Find the script behind a step | [Code guide](code/README.md) |
 | Rerun original BCE or document-contrastive filtering | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
 | Train or evaluate the three context-aware filters | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
 | Train or use the Qwen-teacher DROP/STOP filter | [Full training and inference guide](docs/LOOKAHEAD_FILTER_TRAINING.md) |
 | Obtain weights and large input files | [Artifact delivery and placement](docs/ARTIFACTS.md) |
-| Train or use the Baseline 4 retriever | [Baseline 4 guide](README.txt) |
+| Train or use the Baseline 4 retriever | [Baseline 4 guide](docs/BASELINE4.txt) |
 
 ## Structure
 
@@ -36,7 +77,7 @@ experiments/
   contrastive_training/        Executed document-contrastive training record
   comparison_by_agent.csv     All nine settings and Baseline 4
   comparison_mean.csv         Six-agent means
-docs/                          Setup, rerun and artifact instructions
+docs/                          Setup, rerun and artifact instructions; Baseline 4 guide
 model/                         Included Qwen adapter; supplied filter locations
 data/                          Supplied input locations; large files excluded from Git
 results/                       Original Baseline 4 result CSVs
@@ -61,35 +102,13 @@ The notebooks contain the earlier classifiers' training code. Evaluation runs in
 Python workers on Modal. The latest Qwen-teacher experiment also trains in Python;
 it does not execute a notebook. Detached launches continue after laptop disconnection.
 
-## Results
+## Rerun the experiments
 
-Percentages averaged equally across the six agent summaries:
-
-| Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
-| --- | ---: | ---: | ---: | ---: |
-| Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
-| Original BCE: fixed 50% | 25.268 | 33.040 | 28.911 | 67.764 |
-| Original BCE: cutoff 0.05 | 25.466 | 33.284 | 29.210 | 67.546 |
-| Document-contrastive: fixed 50% | 24.080 | 31.608 | 27.500 | 67.704 |
-| Document-contrastive: cutoff 0.05 | 21.448 | 28.464 | 24.461 | 66.842 |
-| Document-contrastive: pooled 30% cutoff | 23.491 | 30.888 | 26.625 | 67.534 |
-| Context BCE: fixed 50% | 25.257 | 33.006 | 28.940 | 67.609 |
-| Context pairwise: fixed 50% | 25.010 | 32.727 | 28.696 | 67.733 |
-| Context hybrid: fixed 50% | 25.268 | 33.022 | 28.992 | 67.697 |
-| Qwen-teacher: learned DROP/STOP | 25.766 | 33.640 | 29.711 | 67.443 |
-
-None improves the first three mean metrics over Baseline 4. The Qwen-teacher student
-retains 99.9758% of sentence units, so its results essentially match the baseline.
-See [the experiment index](experiments/README.md) for retention and validation limits.
-
-## Verify results and set up a rerun
-
-Check all committed result bundles with the Python standard library, without Modal or a GPU:
+Get the repository:
 
 ```bash
 git clone https://github.com/dundimanikanta/ir646-project.git
 cd ir646-project
-python3 code/verify_published_experiments.py
 ```
 
 For remote computation, use Python 3.11 and your own Modal account:
@@ -101,7 +120,7 @@ python -m pip install -r code/requirements-filtering.txt
 python -m modal setup
 ```
 
-Then follow the matching guide above. Each guide states required files, checkpoint
+Then follow the matching guide in [Start here](#start-here). Each guide states required files, checkpoint
 locations, launch commands, completion checks and result downloads. Large weights,
 datasets and indexes are delivered separately through the [team's Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO).
 **All six ZIPs are uploaded; their names and file sizes have been verified.** [ARTIFACTS.md](docs/ARTIFACTS.md) lists the prepared weight and data deliveries,
