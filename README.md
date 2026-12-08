@@ -97,6 +97,13 @@ data/                          Supplied input locations; large files excluded fr
 results/                       Original Baseline 4 result CSVs
 ```
 
+**Why Baseline 4 stays in `code/`:** its retriever, data-loading, indexing and evaluation
+modules are shared by the filtering experiments. Baselines 1 and 2 use a standalone
+notebook under `baselines/`. The [baseline index](baselines/README.md) links to Baseline 4's
+[guide](docs/BASELINE4.txt), [implementation](code/modal_agentir.py) and
+[results](results/summary_by_agent.csv), so all baselines can be found from one place
+without duplicating or moving shared modules.
+
 Experiment folders contain configurations, completion reports and result CSVs. Code
 shared between experiments stays in `code/`; historical workers are preserved where
 their exact version is needed. The Qwen-teacher manifest records its executed modules.

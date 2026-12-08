@@ -1,5 +1,10 @@
 # Retrieval baselines
 
+Baseline 4's Python implementation stays in `code/` because its retriever, data-loading,
+indexing and evaluation modules are shared by the filtering experiments. Baselines 1 and 2
+use a standalone notebook in this directory. This index links to each baseline's available
+implementation, results and instructions; Baseline 4 does not need a second copy here.
+
 | Baseline | Input and model | Code, results and instructions |
 | --- | --- | --- |
 | B1 | Current query, BM25 | [Baseline 1 and 2 notebook and guide](baseline_1_and_2/README.md) |
