@@ -13,6 +13,12 @@ repository root unless a guide says otherwise.
 | `verify_context_v2_results.py` | Checks Experiment 3's committed results |
 | `verify_instructor_assets.py` | Checks downloaded checkpoint files before a GPU rerun; fails until the [artifacts](../docs/ARTIFACTS.md) are in place |
 
+## Baselines 1 and 2: query-only retrieval
+
+The [standalone notebook and rerun guide](../baselines/baseline_1_and_2/README.md)
+contain BM25 and frozen Qwen query-only retrieval, saved results, Colab/local setup
+and export instructions. No Modal worker or training is required.
+
 ## Baseline 4 retriever (Qwen3-Embedding-0.6B)
 
 See the [Baseline 4 guide](../docs/BASELINE4.txt).

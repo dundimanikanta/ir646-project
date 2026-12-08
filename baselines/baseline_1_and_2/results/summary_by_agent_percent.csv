@@ -1,0 +1,13 @@
+baseline,agent,questions,searches,zero_search_questions,evidence_recall_5,evidence_ndcg_10,gold_recall_5,trajectory_union_recall_5
+bm25_query,ds4pro,830,23848,0,17.014,22.636,20.214,61.284
+bm25_query,glm51,830,16492,0,17.959,23.697,21.580,64.068
+bm25_query,gpt-oss-120b-high,830,26354,0,15.590,20.793,19.260,47.221
+bm25_query,kimi26,830,22630,1,18.292,24.408,23.213,64.911
+bm25_query,qwen35-35b-a3b,830,17891,0,14.704,19.718,18.185,51.043
+bm25_query,tongyi-dr,830,20385,1,17.399,23.100,22.233,56.977
+qwen_query,ds4pro,830,23848,0,17.222,23.075,19.385,65.792
+qwen_query,glm51,830,16492,0,19.164,25.547,21.276,68.770
+qwen_query,gpt-oss-120b-high,830,26354,0,13.988,18.955,15.595,47.270
+qwen_query,kimi26,830,22630,1,17.786,23.802,20.901,67.843
+qwen_query,qwen35-35b-a3b,830,17891,0,15.757,21.008,18.165,55.343
+qwen_query,tongyi-dr,830,20385,1,15.204,20.544,18.005,55.394

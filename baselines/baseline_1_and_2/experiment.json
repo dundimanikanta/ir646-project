@@ -1,0 +1,37 @@
+{
+  "baselines": {
+    "1": "bm25_query",
+    "2": "qwen_query"
+  },
+  "status": "saved notebook reports full coverage; not rerun for publication",
+  "notebook": "Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb",
+  "notebook_sha256": "71cbedb840bd8808081d4fd848bc79d4beee20fe676aa9ed864be3083c98a817",
+  "source_note": "Unmodified supplied notebook; execution counts are cleared but saved output tables and coverage logs remain.",
+  "results_source": "cell20 saved HTML tables; percentages rounded to three decimals; raw exported rankings and question CSVs are not supplied in this bundle",
+  "evaluation": {
+    "questions_per_agent": 830,
+    "agents": 6,
+    "searches_per_baseline": 127600,
+    "corpus_documents": 100195,
+    "expected_question_rows_after_rerun": 9960
+  },
+  "models": {
+    "bm25": {
+      "implementation": "Pyserini LuceneSearcher",
+      "k1": 0.9,
+      "b": 0.4
+    },
+    "qwen": {
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last non-padding token",
+      "dimensions": 1024,
+      "frozen": true,
+      "max_query_tokens": 2048,
+      "query_batch_size": 8,
+      "index": "Published document embeddings, normalized FAISS IndexFlatIP"
+    }
+  },
+  "precision": "FP16 on CUDA; FP32 on CPU",
+  "environment": "Saved output identifies Tesla T4. Dependency cell pins Transformers4.57.1 and huggingface_hub0.36.0; other package ranges are not exact historical pins."
+}

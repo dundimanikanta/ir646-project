@@ -53,6 +53,8 @@ See [the experiment index](experiments/README.md) for retention and validation l
 | Task | Instructions |
 | --- | --- |
 | See every completed setting, result and code entry point | [Experiment index](experiments/README.md) |
+| Run Baselines 1 and 2: query-only BM25 and frozen Qwen | [Notebook and rerun guide](baselines/baseline_1_and_2/README.md) |
+| Browse baseline code and saved results | [Baseline index](baselines/README.md) |
 | Find the script behind a step | [Code guide](code/README.md) |
 | Rerun original BCE or document-contrastive filtering | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
 | Train or evaluate the three context-aware filters | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
@@ -60,11 +62,23 @@ See [the experiment index](experiments/README.md) for retention and validation l
 | Obtain weights and large input files | [Artifact delivery and placement](docs/ARTIFACTS.md) |
 | Train or use the Baseline 4 retriever | [Baseline 4 guide](docs/BASELINE4.txt) |
 
+### Run Baselines 1 and 2
+
+Open the [query-only baseline notebook in Colab](https://colab.research.google.com/github/dundimanikanta/ir646-project/blob/main/baselines/baseline_1_and_2/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb),
+select a T4 GPU, and run the cells in order. The setup cell installs Java 21 and the
+remaining dependencies; keep Colab's CUDA-enabled PyTorch. Mount your own Drive when
+prompted to persist downloads and saved batches. The notebook downloads the published
+indexes and evaluates all six agents and 830 questions without training a model.
+Expect 127,600 searches per baseline and 12 per-agent summary rows. The final cell
+exports result CSVs and rankings. See the [complete rerun guide](baselines/baseline_1_and_2/README.md)
+for local setup, paths, resume behavior, and saved results.
+
 ## Structure
 
 ```text
 code/                          Runnable Python launchers, workers and verification
   filtering/                   Qwen-teacher policy, training and inference helpers
+baselines/                     Baseline index; standalone B1/B2 notebook, results and guide
 notebooks/                     Original labeling and classifier-training notebooks
 experiments/
   01_bce_fixed_50/              Original BCE, top half
@@ -91,6 +105,7 @@ their exact version is needed. The Qwen-teacher manifest records its executed mo
 
 | Stage | Actual computation |
 | --- | --- |
+| Baselines 1 and 2 retrieval and evaluation | `baselines/baseline_1_and_2/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb` |
 | Baseline 4 retriever training and replay | `code/modal_agentir.py` and `agentir_*.py` |
 | Original BCE labels and training | Labeling and BCE training notebooks in `notebooks/` |
 | Document-contrastive filter training | `notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb` |

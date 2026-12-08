@@ -23,3 +23,6 @@ code/modal_results/
 /model/sentence_filter_context_v2/*
 !/model/sentence_filter_context_v2/README.md
 /experiments/06_context_v2_two_agents_fixed_50
+
+# Downloaded/generated query-only baseline cache and benchmark content.
+browsecomp_baselines/
