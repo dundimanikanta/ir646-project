@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 METRICS = ("evidence_recall_5", "evidence_ndcg_10", "gold_recall_5",
            "trajectory_union_recall_5")
+PRIMARY_AGENTS = ("tongyi-dr", "gpt-oss-120b-high", "qwen35-35b-a3b", "kimi26", "glm51")
 
 
 def read_csv(path):
@@ -236,10 +237,13 @@ def main():
     means = read_csv(experiments / "comparison_mean.csv")
     require(len(means) == len(summaries) and {r["experiment_id"] for r in means} == summaries.keys(), "Mean coverage")
     for row in means:
+        primary = [summaries[row["experiment_id"]][agent] for agent in PRIMARY_AGENTS]
+        require(int(row["agents"]) == len(PRIMARY_AGENTS), "Primary mean agent count")
         for metric in METRICS:
-            values = [float(r[metric]) for r in summaries[row["experiment_id"]].values()]
+            values = [float(r[metric]) for r in primary]
             close(row[metric + "_percent"], 100 * sum(values) / len(values), "Mean metric")
-            baseline_mean = sum(float(r[metric]) for r in baseline.values()) / len(baseline)
+            baseline_primary = [baseline[agent] for agent in PRIMARY_AGENTS]
+            baseline_mean = sum(float(r[metric]) for r in baseline_primary) / len(baseline_primary)
             close(row[metric + "_delta_pp"], 100 * (sum(values) / len(values) - baseline_mean), "Mean delta")
     for path in [ROOT / "README.md", *experiments.rglob("*.md")]:
         for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
@@ -247,7 +251,7 @@ def main():
                 require((path.parent / link.split("#", 1)[0]).exists(),
                         f"Broken documentation link in {path}: {link}")
     print("PASS: nine completed filtering settings; 127,600 searches each; source snapshots, controls, "
-          "question averages, baseline deltas, combined tables, and documentation links verified.")
+          "five-agent primary means, baseline deltas, combined tables, and documentation links verified.")
 
 
 if __name__ == "__main__":

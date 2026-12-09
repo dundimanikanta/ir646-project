@@ -5,7 +5,12 @@ All three filters completed evaluation across six agents: 830 questions per agen
 combine the original Tongyi-DR/GPT-OSS run with the completed four-agent extension.
 The extension finished on December 5, 2026, at 1:57 PM Eastern.
 
-Mean scores across six agents, in percentages:
+The table below gives full-run means across all six agents, including DS4 Pro.
+DS4 Pro has no reasoning captured in the Baseline 4 replay, so it is excluded from
+the [primary five-agent means](../comparison_mean.csv) and the separate
+[paired-bootstrap interval results](../../results/paired_bootstrap_ci.csv).
+
+Full-run mean scores across six agents, in percentages:
 
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
 | --- | ---: | ---: | ---: | ---: |
@@ -14,8 +19,11 @@ Mean scores across six agents, in percentages:
 | Pairwise | 25.010 | 32.727 | 28.696 | 67.733 |
 | Hybrid | 25.268 | 33.022 | 28.992 | 67.697 |
 
-All three filters reduced the first three metrics and increased trajectory-union recall
-on average. These are descriptive comparisons; statistical significance has not been tested.
+In this full-run summary, all three filters reduced the first three metrics and increased
+trajectory-union recall on average. The primary table uses equal-agent averaging;
+the bootstrap pools valid agent/question differences. See
+[averaging and confidence intervals](../README.md#averaging-and-confidence-intervals)
+for this small weighting difference and the interval definitions.
 DS4's recorded reasoning is empty. Its tiny, identical metric drift across the three
 variants is consistent with subset-batch numerical ranking variation, rather than filtering.
 

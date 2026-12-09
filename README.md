@@ -7,6 +7,8 @@ our DR-Synth fine-tuned Qwen3-Embedding-0.6B retriever (Baseline 4).
 Each setting covers six agents, all 830 questions per agent, and 127,600 recorded
 searches. These are offline retrieval evaluations; agents' trajectories are replayed,
 and final-answer accuracy is not measured.
+DS4 Pro has no reasoning captured in the Baseline 4 replay, so the primary filtering means below exclude it;
+per-agent results preserve all six agents.
 
 ## For graders: review in three steps
 
@@ -29,24 +31,36 @@ Rerunning the GPU experiments is optional; see [Rerun the experiments](#rerun-th
 
 ## Results
 
-Percentages averaged equally across the six agent summaries:
+Primary percentages are averaged equally across the five agents with recorded reasoning;
+DS4 Pro is excluded because filtering cannot change its empty reasoning input.
+Paired bootstrap intervals use the same five-agent cohort but pool valid agent-question
+differences within each question resample; their weighting therefore differs from the
+equal-agent means. See [the intervals](results/paired_bootstrap_ci.csv).
 
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
-| Original BCE: fixed 50% | 25.268 | 33.040 | 28.911 | 67.764 |
-| Original BCE: cutoff 0.05 | 25.466 | 33.284 | 29.210 | 67.546 |
-| Document-contrastive: fixed 50% | 24.080 | 31.608 | 27.500 | 67.704 |
-| Document-contrastive: cutoff 0.05 | 21.448 | 28.464 | 24.461 | 66.842 |
-| Document-contrastive: pooled 30% cutoff | 23.491 | 30.888 | 26.625 | 67.534 |
-| Context BCE: fixed 50% | 25.257 | 33.006 | 28.940 | 67.609 |
-| Context pairwise: fixed 50% | 25.010 | 32.727 | 28.696 | 67.733 |
-| Context hybrid: fixed 50% | 25.268 | 33.022 | 28.992 | 67.697 |
-| Qwen-teacher: learned DROP/STOP | 25.766 | 33.640 | 29.711 | 67.443 |
+| Baseline 4 | 26.874 | 34.954 | 31.092 | 66.932 |
+| Original BCE: fixed 50% | 26.273 | 34.231 | 30.127 | 67.314 |
+| Original BCE: cutoff 0.05 | 26.510 | 34.523 | 30.485 | 67.052 |
+| Document-contrastive: fixed 50% | 24.848 | 32.512 | 28.433 | 67.242 |
+| Document-contrastive: cutoff 0.05 | 21.688 | 28.739 | 24.787 | 66.208 |
+| Document-contrastive: pooled 30% cutoff | 24.140 | 31.648 | 27.384 | 67.038 |
+| Context BCE: fixed 50% | 26.260 | 34.190 | 30.163 | 67.131 |
+| Context pairwise: fixed 50% | 25.964 | 33.855 | 29.870 | 67.280 |
+| Context hybrid: fixed 50% | 26.273 | 34.209 | 30.225 | 67.236 |
+| Qwen-teacher: learned DROP/STOP | 26.870 | 34.950 | 31.087 | 66.929 |
 
-None improves the first three mean metrics over Baseline 4. The Qwen-teacher student
+None improves the first three primary five-agent mean metrics over Baseline 4. The Qwen-teacher student
 retains 99.9758% of sentence units, so its results essentially match the baseline.
 See [the experiment index](experiments/README.md) for retention and validation limits.
+
+[Paired bootstrap intervals](results/paired_bootstrap_ci.csv) report filter-minus-Baseline-4
+changes in percentage points for the same five agents. Their calculation pools valid
+agent/question differences, whereas the table above weights each agent equally.
+Two agents have one zero-search question each, causing a small weighting difference;
+these intervals therefore describe a slightly different aggregate statistic. See
+[averaging and confidence intervals](experiments/README.md#averaging-and-confidence-intervals)
+for the exact definitions and the [script](code/paired_bootstrap_ci.py).
 
 ## Start here
 
@@ -90,7 +104,7 @@ experiments/
   qwen_teacher_drop_stop/      Full Qwen-teacher training and learned STOP evaluation
   contrastive_training/        Executed document-contrastive training record
   comparison_by_agent.csv     All nine settings and Baseline 4
-  comparison_mean.csv         Six-agent means
+  comparison_mean.csv         Five-agent primary means (DS4 Pro excluded)
 docs/                          Setup, rerun and artifact instructions; Baseline 4 guide
 model/                         Included Qwen adapter; supplied filter locations
 data/                          Supplied input locations; large files excluded from Git

@@ -4,6 +4,8 @@ There are **nine full evaluation settings and six trained filter checkpoints**.
 Each setting covers 4,980 unique agent/question rows: six agents × 830 questions,
 with 127,600 recorded searches against the same 100,195-document corpus.
 Baseline 4 is the additional unfiltered reference. Pilot and diagnostic runs are excluded.
+DS4 Pro has no reasoning captured in the Baseline 4 replay. Primary means and paired
+bootstrap intervals exclude DS4 Pro; per-agent result files retain all six agents.
 
 | Setting | Filter checkpoint | Selection rule | Code and rerun instructions |
 | --- | --- | --- | --- |
@@ -28,17 +30,54 @@ Experiment 3 preserves the original two-agent cohort and its disjoint four-agent
 `all_agents/` combines them. Original question rows are unchanged by merging.
 
 [All per-agent scores and baseline deltas](comparison_by_agent.csv) ·
-[Six-agent mean scores](comparison_mean.csv) · [Machine-readable index](index.json)
+[Five-agent primary mean scores](comparison_mean.csv) · [Machine-readable index](index.json)
 
 The [root README](../README.md#results) displays the complete comparison table.
 Question and per-agent CSVs store fractions; combined comparisons store percentages
 and percentage-point differences. Metrics measure retrieval on recorded trajectories.
 
+## Averaging and confidence intervals
+
+The primary mean table gives equal weight to five agents: Tongyi-DR, GPT-OSS-120B,
+Qwen3.5-35B-A3B, Kimi K2.6 and GLM 5.1. For each metric, it first averages valid
+question scores within each agent, then averages the five agent scores. DS4 Pro is
+excluded because all 23,848 of its Baseline 4 replay inputs have empty reasoning.
+All six agents remain in the saved per-question and per-agent result files; tables
+explicitly labelled as six-agent full-run means retain their original scope.
+
+[Paired 95% bootstrap intervals](../results/paired_bootstrap_ci.csv) report changes
+from Baseline 4 in percentage points. The [script](../code/paired_bootstrap_ci.py)
+uses 10,000 resamples with seed 646. It samples question IDs with replacement,
+keeping the same question grouped across all five agents and preserving the
+baseline/filter pairing. Within each resample it pools all valid agent/question
+differences. These are individual percentile intervals, without adjustment for
+multiple comparisons or variability from retraining.
+
+The bootstrap's pooled statistic is not exactly the equal-agent statistic in
+`comparison_mean.csv`: Tongyi-DR and Kimi K2.6 each have 829 scored questions for
+the first three metrics, while the other agents have 830. Zero-search questions
+are omitted for those metrics. The largest difference between the two point
+estimates is approximately 0.000226 percentage points. Trajectory-union recall
+includes all 830 questions for every agent, so its point estimates agree.
+Report the interval results with their pooled definition; they are not exact
+intervals for the equal-agent means. Confidence intervals for that statistic
+would require applying equal-agent averaging within every bootstrap resample.
+
+Run from the repository root to regenerate the interval CSV from saved question scores:
+
+```bash
+python3 code/paired_bootstrap_ci.py
+```
+
+This CPU-only calculation writes `results/paired_bootstrap_ci.csv`; it does not
+retrain models or rerun retrieval.
+
 ## Findings and limits
 
-All settings reduce the first three mean retrieval metrics relative to Baseline 4.
-Trajectory-union changes vary. These are descriptive comparisons; statistical
-significance has not been established.
+All settings reduce the first three primary five-agent mean retrieval metrics relative
+to Baseline 4. Trajectory-union changes vary. See
+[averaging and confidence intervals](#averaging-and-confidence-intervals) before
+interpreting the separate bootstrap results alongside the primary mean table.
 
 The original BCE cutoff 0.05 retains 61.198% of sentence units; the same cutoff on the
 document-contrastive model retains 8.696%. The adjusted cutoff retains 30.0817% overall.

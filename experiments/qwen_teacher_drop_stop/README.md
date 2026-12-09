@@ -14,12 +14,20 @@ Training used 4,753 groups and 14,173 decision states, with 485 development grou
 1,434 states. It completed five epochs, selected epoch two, and took 50.59 minutes for
 student training. Teacher generation and retrieval evaluation are additional stages.
 
+The table below reports the complete six-agent run, including DS4 Pro. DS4 Pro has no
+reasoning captured in the Baseline 4 replay and is excluded from the
+[primary five-agent means](../comparison_mean.csv) and separate
+[paired-bootstrap interval results](../../results/paired_bootstrap_ci.csv).
+The primary means weight agents equally; the bootstrap pools valid agent/question
+differences. See [averaging and confidence intervals](../README.md#averaging-and-confidence-intervals)
+for the weighting distinction and interval definitions.
+
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
 | --- | ---: | ---: | ---: | ---: |
 | Baseline 4 | 25.769 | 33.643 | 29.716 | 67.445 |
 | Learned DROP/STOP | 25.766 | 33.640 | 29.711 | 67.443 |
 
-Scores are percentages averaged across six agents. The filter retained **99.9758%** of
+These full-run scores are percentages averaged across six agents. The filter retained **99.9758%** of
 sentences. It executed successfully but learned to choose STOP too often and provided
 no retrieval improvement. Development questions were held out from MiniLM; Qwen had
 already seen DR-Synth. This is not a clean held-out evaluation of the teacher.
