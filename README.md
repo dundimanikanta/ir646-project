@@ -37,18 +37,18 @@ Paired bootstrap intervals use the same five-agent cohort but pool valid agent-q
 differences within each question resample; their weighting therefore differs from the
 equal-agent means. See [the intervals](results/paired_bootstrap_ci.csv).
 
-| Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
-| --- | ---: | ---: | ---: | ---: |
-| Baseline 4 | 26.874 | 34.954 | 31.092 | 66.932 |
-| Original BCE: fixed 50% | 26.273 | 34.231 | 30.127 | 67.314 |
-| Original BCE: cutoff 0.05 | 26.510 | 34.523 | 30.485 | 67.052 |
-| Document-contrastive: fixed 50% | 24.848 | 32.512 | 28.433 | 67.242 |
-| Document-contrastive: cutoff 0.05 | 21.688 | 28.739 | 24.787 | 66.208 |
-| Document-contrastive: pooled 30% cutoff | 24.140 | 31.648 | 27.384 | 67.038 |
-| Context BCE: fixed 50% | 26.260 | 34.190 | 30.163 | 67.131 |
-| Context pairwise: fixed 50% | 25.964 | 33.855 | 29.870 | 67.280 |
-| Context hybrid: fixed 50% | 26.273 | 34.209 | 30.225 | 67.236 |
-| Qwen-teacher: learned DROP/STOP | 26.870 | 34.950 | 31.087 | 66.929 |
+| Experiment | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Union R@5 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Baseline 4 | Unfiltered retriever | 26.874 | 34.954 | 31.092 | 66.932 |
+| Experiment 1 | [Original BCE: fixed 50%](experiments/01_bce_fixed_50/) | 26.273 | 34.231 | 30.127 | 67.314 |
+| Experiment 1 | [Original BCE: cutoff 0.05](experiments/02_bce_cutoff_0p05/) | 26.510 | 34.523 | 30.485 | 67.052 |
+| Experiment 2 | [Document-contrastive: fixed 50%](experiments/03_contrastive_fixed_50/) | 24.848 | 32.512 | 28.433 | 67.242 |
+| Experiment 2 | [Document-contrastive: cutoff 0.05](experiments/04_contrastive_cutoff_0p05/) | 21.688 | 28.739 | 24.787 | 66.208 |
+| Experiment 2 | [Document-contrastive: pooled 30% cutoff](experiments/05_contrastive_cutoff_30pct/) | 24.140 | 31.648 | 27.384 | 67.038 |
+| Experiment 3 | [Context BCE: fixed 50%](experiments/experiment_3_context_filters/all_agents/bce/) | 26.260 | 34.190 | 30.163 | 67.131 |
+| Experiment 3 | [Context pairwise: fixed 50%](experiments/experiment_3_context_filters/all_agents/pairwise/) | 25.964 | 33.855 | 29.870 | 67.280 |
+| Experiment 3 | [Context hybrid: fixed 50%](experiments/experiment_3_context_filters/all_agents/hybrid/) | 26.273 | 34.209 | 30.225 | 67.236 |
+| Experiment 4 | [Qwen-teacher: learned DROP/STOP](experiments/qwen_teacher_drop_stop/) | 26.870 | 34.950 | 31.087 | 66.929 |
 
 None improves the first three primary five-agent mean metrics over Baseline 4. The Qwen-teacher student
 retains 99.9758% of sentence units, so its results essentially match the baseline.
@@ -71,9 +71,9 @@ for the exact definitions and the [script](code/paired_bootstrap_ci.py).
 | Browse baseline code and saved results | [Baseline index](baselines/README.md) |
 | Find the script behind a step | [Code guide](code/README.md) |
 | Map notebooks to Experiments 1--3 | [Notebooks guide](notebooks/README.md) |
-| Rerun original BCE or document-contrastive filtering | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
-| Train or evaluate the three context-aware filters | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
-| Train or use the Qwen-teacher DROP/STOP filter | [Full training and inference guide](docs/LOOKAHEAD_FILTER_TRAINING.md) |
+| Rerun Experiment 1 (original BCE) or Experiment 2 (document-contrastive) | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
+| Train or evaluate Experiment 3 (context-aware filters) | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
+| Train or use Experiment 4 (Qwen-teacher DROP/STOP filter) | [Full training and inference guide](docs/LOOKAHEAD_FILTER_TRAINING.md) |
 | Obtain weights and large input files | [Artifact delivery and placement](docs/ARTIFACTS.md) |
 | Train or use the Baseline 4 retriever | [Baseline 4 guide](docs/BASELINE4.txt) |
 
@@ -97,16 +97,16 @@ code/                          Runnable Python launchers, workers and verificati
 baselines/                     Baseline index; standalone B1--B3 notebooks, results and guide
 notebooks/                     Original labeling and classifier-training notebooks
 experiments/
-  01_bce_fixed_50/              Original BCE, top half
-  02_bce_cutoff_0p05/           Original BCE, score cutoff
-  03_contrastive_fixed_50/      Document-contrastive filter, top half
-  04_contrastive_cutoff_0p05/   Document-contrastive filter, score cutoff
-  05_contrastive_cutoff_30pct/  Same checkpoint, cutoff retaining about 30% overall
-  experiment_3_context_filters/ Context BCE, pairwise and hybrid; all six agents
-  qwen_teacher_drop_stop/      Full Qwen-teacher training and learned STOP evaluation
-  contrastive_training/        Executed document-contrastive training record
-  comparison_by_agent.csv     All nine settings and Baseline 4
-  comparison_mean.csv         Five-agent primary means (DS4 Pro excluded)
+  01_bce_fixed_50/              Experiment 1: Original BCE, top 50%
+  02_bce_cutoff_0p05/           Experiment 1: Original BCE, score >= 0.05
+  03_contrastive_fixed_50/      Experiment 2: Document-contrastive, top 50%
+  04_contrastive_cutoff_0p05/   Experiment 2: Document-contrastive, score >= 0.05
+  05_contrastive_cutoff_30pct/  Experiment 2: Document-contrastive, ~30% pooled cutoff
+  contrastive_training/         Experiment 2: Executed training record
+  experiment_3_context_filters/ Experiment 3: Context BCE, pairwise and hybrid (all six agents)
+  qwen_teacher_drop_stop/       Experiment 4: Full Qwen-teacher training and learned STOP evaluation
+  comparison_by_agent.csv       All nine settings and Baseline 4
+  comparison_mean.csv           Five-agent primary means (DS4 Pro excluded)
 docs/                          Setup, rerun and artifact instructions; Baseline 4 guide
 model/                         Included Qwen adapter; supplied filter locations
 data/                          Supplied input locations; large files excluded from Git
@@ -131,11 +131,11 @@ their exact version is needed. The Qwen-teacher manifest records its executed mo
 | Baselines 1 and 2 retrieval and evaluation | `baselines/baseline_1_and_2_and_3/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb` |
 | Baseline 3 retrieval and evaluation | `baselines/baseline_1_and_2_and_3/Baselines_3.ipynb` |
 | Baseline 4 retriever training and replay | `code/modal_agentir.py` and `agentir_*.py` |
-| Original BCE labels and training | Labeling and BCE training notebooks in [`notebooks/`](notebooks/README.md) |
-| Document-contrastive filter training | `notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb` |
-| Experiment 3 classifier training | `notebooks/IR_Final_Classifier_training_v2.ipynb` |
-| Earlier filtering evaluations | Matching `code/modal_filtering*.py` worker |
-| Qwen-teacher targets, student training and evaluation | `code/start_full_filter.py` launches `code/modal_full_lookahead_filter.py` |
+| Experiment 1 labels and training | Labeling and BCE training notebooks in [`notebooks/`](notebooks/README.md) |
+| Experiment 2 filter training | `notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb` |
+| Experiment 3 filter training | `notebooks/IR_Final_Classifier_training_v2.ipynb` |
+| Earlier filtering evaluations (Experiments 1–3) | Matching `code/modal_filtering*.py` worker |
+| Experiment 4 targets, student training and evaluation | `code/start_full_filter.py` launches `code/modal_full_lookahead_filter.py` |
 
 The notebooks contain the earlier classifiers' training code. Evaluation runs in
 Python workers on Modal. The latest Qwen-teacher experiment also trains in Python;

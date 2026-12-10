@@ -7,23 +7,26 @@ Baseline 4 is the additional unfiltered reference. Pilot and diagnostic runs are
 DS4 Pro has no reasoning captured in the Baseline 4 replay. Primary means and paired
 bootstrap intervals exclude DS4 Pro; per-agent result files retain all six agents.
 
-| Setting | Filter checkpoint | Selection rule | Code and rerun instructions |
-| --- | --- | --- | --- |
-| [01](01_bce_fixed_50/) | Original BCE MiniLM | Top 50% | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
-| [02](02_bce_cutoff_0p05/) | Same original BCE | Score ≥ 0.05 | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
-| [03](03_contrastive_fixed_50/) | Document-contrastive MiniLM | Top 50% | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
-| [04](04_contrastive_cutoff_0p05/) | Same document-contrastive | Score ≥ 0.05 | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
-| [05](05_contrastive_cutoff_30pct/) | Same document-contrastive | Score ≥ 0.00010229985472581486 | [Setting guide](05_contrastive_cutoff_30pct/README.md) |
-| [Experiment 3: BCE](experiment_3_context_filters/all_agents/bce/results/) | Context BCE | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
-| [Experiment 3: pairwise](experiment_3_context_filters/all_agents/pairwise/results/) | Context pairwise | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
-| [Experiment 3: hybrid](experiment_3_context_filters/all_agents/hybrid/results/) | Context hybrid | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
-| [Qwen-teacher](qwen_teacher_drop_stop/) | MiniLM DROP/DROP_PAIR/STOP | Learned deletion and STOP actions | [Full training and inference guide](../docs/LOOKAHEAD_FILTER_TRAINING.md) |
+| Report Experiment | Setting (Folder) | Filter checkpoint | Selection rule | Code and rerun instructions |
+| --- | --- | --- | --- | --- |
+| **Experiment 1** | [`01_bce_fixed_50/`](01_bce_fixed_50/) | Original BCE MiniLM | Top 50% | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
+| **Experiment 1** | [`02_bce_cutoff_0p05/`](02_bce_cutoff_0p05/) | Same original BCE | Score ≥ 0.05 | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
+| **Experiment 2** *(training)* | [`contrastive_training/`](contrastive_training/) | Document-contrastive MiniLM | Training record (no evaluation) | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
+| **Experiment 2** | [`03_contrastive_fixed_50/`](03_contrastive_fixed_50/) | Document-contrastive MiniLM | Top 50% | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
+| **Experiment 2** | [`04_contrastive_cutoff_0p05/`](04_contrastive_cutoff_0p05/) | Same document-contrastive | Score ≥ 0.05 | [Instructor guide](../docs/INSTRUCTOR_RERUN.md) |
+| **Experiment 2** | [`05_contrastive_cutoff_30pct/`](05_contrastive_cutoff_30pct/) | Same document-contrastive | Score ≥ 0.00010229985472581486 | [Setting guide](05_contrastive_cutoff_30pct/README.md) |
+| **Experiment 3** | [Context BCE](experiment_3_context_filters/all_agents/bce/results/) (`experiment_3_context_filters/`) | Context BCE | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
+| **Experiment 3** | [Context pairwise](experiment_3_context_filters/all_agents/pairwise/results/) (`experiment_3_context_filters/`) | Context pairwise | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
+| **Experiment 3** | [Context hybrid](experiment_3_context_filters/all_agents/hybrid/results/) (`experiment_3_context_filters/`) | Context hybrid | Top 50% | [Experiment 3 guide](experiment_3_context_filters/README.md) |
+| **Experiment 4** | [`qwen_teacher_drop_stop/`](qwen_teacher_drop_stop/) | MiniLM DROP/DROP_PAIR/STOP | Learned deletion and STOP actions | [Full training and inference guide](../docs/LOOKAHEAD_FILTER_TRAINING.md) |
 
-**Folder names at a glance:** `01_`–`05_` are the five settings of the original BCE and
-document-contrastive filters. `experiment_3_context_filters/` holds three settings (context
-BCE, pairwise, hybrid). `qwen_teacher_drop_stop/` holds the ninth. `contrastive_training/`
-is a training record, not an evaluation setting. The names are kept as-is because result
-manifests and scripts refer to these paths.
+**Mapping folders to report Experiments 1–4:**
+- **Experiment 1 (Original BCE):** `01_bce_fixed_50/` and `02_bce_cutoff_0p05/` (two evaluation settings from one BCE checkpoint).
+- **Experiment 2 (Document-contrastive):** `contrastive_training/` (training record) plus `03_contrastive_fixed_50/`, `04_contrastive_cutoff_0p05/`, and `05_contrastive_cutoff_30pct/` (three evaluation settings from one contrastive checkpoint).
+- **Experiment 3 (Context-aware):** `experiment_3_context_filters/` (contains all three variants—context BCE, pairwise, and hybrid—keeping the initial two-agent cohort, the disjoint four-agent extension, and combined `all_agents/` results).
+- **Experiment 4 (Qwen-guided DROP/STOP):** `qwen_teacher_drop_stop/` (training and ninth evaluation setting).
+
+The underlying directory names (`01_`–`05_`, `contrastive_training/`, `experiment_3_context_filters/`, and `qwen_teacher_drop_stop/`) are kept as-is because committed result manifests, bootstrap scripts, and verification checks refer to these exact paths.
 
 The `01`–`05` names identify individual settings, rather than five separate training runs.
 Experiment 3 preserves the original two-agent cohort and its disjoint four-agent extension;
