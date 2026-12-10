@@ -70,6 +70,7 @@ for the exact definitions and the [script](code/paired_bootstrap_ci.py).
 | Run Baselines 1, 2 and 3: frozen BM25 and Qwen | [Notebooks and rerun guide](baselines/baseline_1_and_2_and_3/README.md) |
 | Browse baseline code and saved results | [Baseline index](baselines/README.md) |
 | Find the script behind a step | [Code guide](code/README.md) |
+| Map notebooks to Experiments 1--3 | [Notebooks guide](notebooks/README.md) |
 | Rerun original BCE or document-contrastive filtering | [Instructor guide](docs/INSTRUCTOR_RERUN.md) |
 | Train or evaluate the three context-aware filters | [Experiment 3 guide](experiments/experiment_3_context_filters/README.md) |
 | Train or use the Qwen-teacher DROP/STOP filter | [Full training and inference guide](docs/LOOKAHEAD_FILTER_TRAINING.md) |
@@ -130,7 +131,7 @@ their exact version is needed. The Qwen-teacher manifest records its executed mo
 | Baselines 1 and 2 retrieval and evaluation | `baselines/baseline_1_and_2_and_3/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb` |
 | Baseline 3 retrieval and evaluation | `baselines/baseline_1_and_2_and_3/Baselines_3.ipynb` |
 | Baseline 4 retriever training and replay | `code/modal_agentir.py` and `agentir_*.py` |
-| Original BCE labels and training | Labeling and BCE training notebooks in `notebooks/` |
+| Original BCE labels and training | Labeling and BCE training notebooks in [`notebooks/`](notebooks/README.md) |
 | Document-contrastive filter training | `notebooks/IR_Final_Contrastive_Classifier_Colab.ipynb` |
 | Experiment 3 classifier training | `notebooks/IR_Final_Classifier_training_v2.ipynb` |
 | Earlier filtering evaluations | Matching `code/modal_filtering*.py` worker |
