@@ -1,10 +1,12 @@
-# Baselines 1 and 2: query-only BM25 and frozen Qwen
+# Baselines 1, 2, and 3: frozen BM25 and Qwen
 
-[Open the notebook](Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb) ·
-[Run in Colab](https://colab.research.google.com/github/dundimanikanta/ir646-project/blob/main/baselines/baseline_1_and_2/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb)
+* **B1 & B2 (query-only):** [Open notebook](Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb) ·
+  [Run in Colab](https://colab.research.google.com/github/dundimanikanta/ir646-project/blob/main/baselines/baseline_1_and_2_and_3/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb)
+* **B3 (reasoning + query):** [Open notebook](Baselines_3.ipynb) ·
+  [Run in Colab](https://colab.research.google.com/github/dundimanikanta/ir646-project/blob/main/baselines/baseline_1_and_2_and_3/Baselines_3.ipynb) ·
+  [Saved summary](../../results/summary_by_agent_3.csv)
 
-The notebook performs the actual retrieval and evaluation. It is standalone and does not
-call the Modal training workers. It contains both baselines:
+Both notebooks are standalone and do not call the Modal training workers. `Baselines_3.ipynb` evaluates frozen `Qwen/Qwen3-Embedding-0.6B` (`qwen_reasoning_query`) and BM25 (`bm25_reasoning_query`) when the agent's current reasoning is prepended to the query (2,048-token cap, clipping reasoning from the start while preserving the full query; 5,221/127,600 steps clipped, with visible turn text fallback when `model_call` reasoning is empty). The query-only notebook contains B1 and B2:
 
 | Baseline | Retrieval input | Model and index |
 | --- | --- | --- |
@@ -26,6 +28,10 @@ method against 100,195 documents. Six-agent means, in percentages:
 | --- | ---: | ---: | ---: | ---: |
 | B1: query-only BM25 | 16.826 | 22.392 | 20.781 | 57.584 |
 | B2: query-only frozen Qwen | 16.520 | 22.155 | 18.888 | 60.069 |
+
+This baseline summary includes all six agents. The separate
+[primary filtering analysis](../../experiments/README.md#averaging-and-confidence-intervals)
+excludes DS4 Pro and uses five-agent means; the two aggregate populations differ.
 
 [Per-agent results](results/summary_by_agent_percent.csv) ·
 [Mean results](results/mean_by_baseline_percent.csv) · [Configuration](experiment.json)
@@ -66,7 +72,7 @@ python3 -m venv .venv_baselines
 source .venv_baselines/bin/activate
 python -m pip install torch notebook
 java -version
-jupyter notebook baselines/baseline_1_and_2/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb
+jupyter notebook baselines/baseline_1_and_2_and_3/Baseline_1_and_2_Query_Only_BM25_and_Qwen.ipynb
 ```
 
 Confirm Java reports version 21, then run the notebook cells in order. The notebook's

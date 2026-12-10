@@ -12,12 +12,19 @@ repository root unless a guide says otherwise.
 | `verify_contrastive_filtering.py` | Checks the two completed document-contrastive replays |
 | `verify_context_v2_results.py` | Checks Experiment 3's committed results |
 | `verify_instructor_assets.py` | Checks downloaded checkpoint files before a GPU rerun; fails until the [artifacts](../docs/ARTIFACTS.md) are in place |
+| `paired_bootstrap_ci.py` | Computes five-agent pooled paired-bootstrap intervals from saved question scores; writes `results/paired_bootstrap_ci.csv` |
 
-## Baselines 1 and 2: query-only retrieval
+The primary comparison table uses equal-agent means. The bootstrap pools valid
+agent/question differences, which gives slightly different weights when questions
+have no searches. Both exclude DS4 Pro. See
+[averaging and confidence intervals](../experiments/README.md#averaging-and-confidence-intervals)
+for the exact definitions and six-agent full-run coverage.
 
-The [standalone notebook and rerun guide](../baselines/baseline_1_and_2/README.md)
-contain BM25 and frozen Qwen query-only retrieval, saved results, Colab/local setup
-and export instructions. No Modal worker or training is required.
+## Baselines 1, 2, and 3: frozen BM25 and Qwen
+
+The [standalone notebooks and rerun guide](../baselines/baseline_1_and_2_and_3/README.md)
+contain BM25 and frozen Qwen retrieval (query-only B1/B2 and reasoning+query B3), saved
+results, Colab/local setup and export instructions. No Modal worker or training is required.
 
 ## Baseline 4 retriever (Qwen3-Embedding-0.6B)
 
