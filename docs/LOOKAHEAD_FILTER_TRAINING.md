@@ -214,7 +214,13 @@ rate `2e-5`, accumulation four, and seed 42. Five epochs and 17,720 optimizer
 updates completed with zero skipped updates; epoch two was selected.
 
 All 127,600 saved search steps and 4,980 agent/question rows completed. Agents
-were replayed rather than regenerated. Means across six agents, as percentages:
+were replayed rather than regenerated. The following full-run means include all six
+agents, including DS4 Pro. DS4 Pro has no reasoning captured in the Baseline 4 replay
+and is excluded from the [primary five-agent means](../experiments/comparison_mean.csv)
+and separate [paired-bootstrap interval results](../results/paired_bootstrap_ci.csv).
+The primary means weight agents equally; the bootstrap pools valid agent/question
+differences. See [averaging and confidence intervals](../experiments/README.md#averaging-and-confidence-intervals)
+for the weighting distinction and interval definitions.
 
 | Setting | Evidence R@5 | Evidence nDCG@10 | Gold R@5 | Trajectory-union R@5 |
 | --- | ---: | ---: | ---: | ---: |

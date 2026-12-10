@@ -53,8 +53,10 @@ paid cloud resources; see the existing budget gates in the [Baseline 4 guide](BA
 
 ## 2. Place the original checkpoint files in the checkout
 
-Download the two classifier folders from the team's Google Drive delivery. The Drive link is
-provided separately; no public classifier download URL is committed. Preserve these names:
+Download and extract `IR646_Original_BCE_Filter.zip` and `IR646_Document_Contrastive_Filter.zip`
+from the [team's Google Drive folder](https://drive.google.com/drive/folders/1OcFxFWMYAmdg7ZDeZk28teSJL_Rl_UuO),
+following the download links, SHA256 checksums, and extraction instructions in
+[artifact delivery and placement](ARTIFACTS.md). Preserve these names:
 
 ```text
 model/
