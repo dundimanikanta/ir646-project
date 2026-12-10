@@ -165,3 +165,7 @@ datasets and indexes are delivered separately through the [team's Drive folder](
 **All six ZIPs are uploaded; their names and file sizes have been verified.** [ARTIFACTS.md](docs/ARTIFACTS.md) lists the prepared weight and data deliveries,
 their checksums and placement. The Qwen LoRA adapter is included in Git. The public
 pretrained Qwen base weights are downloaded at the pinned revision during setup.
+
+## AI Assistance Disclosure
+
+AI tools assisted with repository documentation, file organization, and reviewing and verifying code during experimentation. The team remains responsible for the code, reported results, and conclusions.
